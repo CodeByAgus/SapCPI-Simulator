@@ -163,20 +163,21 @@ textarea{resize:vertical;border-radius:14px}
 @media (max-width:900px){.proc-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.proc-steps li:nth-child(2)::after{display:none}.proc-head{grid-template-columns:1fr}}
 @media (max-width:520px){.proc-steps{grid-template-columns:1fr}.proc-steps li::after{display:none}.proc-steps li{min-height:0}}
 
-/* Mi avance */
-.dash-head .side.dark{justify-content:center;gap:18px}
-.dash-total{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
-.dash-pc{font-size:clamp(64px,8vw,112px);font-weight:500;letter-spacing:-.05em;line-height:.9}
-.dash-pc small{font-size:.4em;margin-left:4px}
-.dash-mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:8px}
-.dash-mini div{display:grid;grid-template-columns:1fr auto;gap:6px 10px;padding:14px;border:1.5px solid var(--line-dark);border-radius:var(--r-s)}
-.dash-mini .meter{grid-column:1/-1}
-.dash-card{display:flex;flex-direction:column;gap:14px}
-.dash-rows{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.dash-rows li{display:grid;grid-template-columns:1fr auto;gap:6px 10px}
-.dash-rows .meter{grid-column:1/-1}
-.dash-next{margin-top:auto;padding-top:14px;border-top:1.5px solid var(--line);display:flex;flex-direction:column;gap:8px}
-@media (max-width:620px){.dash-mini{grid-template-columns:1fr}}
+/* Mi avance: las áreas una debajo de otra, con un cuadro horizontal por plataforma */
+.dash-top{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.dash-empty{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.dash-areas{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.dash-area{display:flex;flex-direction:column;gap:12px;padding:20px 22px;color:var(--ink)}
+.dash-area-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.dash-area .h2{font-size:clamp(22px,3vw,30px)}
+.dash-boxes{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.dash-box{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:12px;padding:10px 12px;border:1.5px solid var(--line);border-radius:var(--r-s)}
+.dash-box .mark{--mark:30px}
+.dash-box-name{display:grid;gap:6px;min-width:0}
+.dash-box-name b{font-weight:500;overflow-wrap:anywhere}
+.dash-box .meter{height:4px}
+.dash-box-pc{font-family:var(--mono);font-size:15px;font-weight:500}
+@media (max-width:560px){.dash-box{grid-template-columns:auto minmax(0,1fr) auto}.dash-box .btn{grid-column:1/-1;justify-self:start}}
 
 /* Pie, página de privacidad y 404 */
 .foot a{color:inherit}

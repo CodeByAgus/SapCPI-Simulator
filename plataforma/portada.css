@@ -1,0 +1,86 @@
+/* flowDev · portada compartida de todas las plataformas (prefijo pt- para no chocar con los estilos de cada taller) */
+.pt-ic{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.pt-hero{background:#fff;color:#111110;border-radius:28px;padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:stretch}
+.pt-hero-txt{display:flex;flex-direction:column;gap:16px;min-width:0}
+.pt-eyebrow{display:flex;align-items:center;gap:8px;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:#6C6C66;margin:0}
+.pt-dark .pt-eyebrow{color:#A5A59D}
+.pt-eyebrow .mark{--mark:28px}
+.pt-title{font-size:clamp(36px,5.4vw,60px);font-weight:500;letter-spacing:-.045em;line-height:1.02;margin:0}
+.pt-lead{font-size:16.5px;line-height:1.5;margin:0}
+.pt-roles{display:flex;gap:6px;flex-wrap:wrap}
+.pt-pill{display:inline-flex;align-items:center;gap:6px;border:1.5px solid currentColor;border-radius:99px;padding:3px 11px;font-size:12.5px;white-space:nowrap}
+.pt-pill .pt-ic{width:14px;height:14px}
+.pt-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.pt-stats div{background:#F3F3EF;border-radius:14px;padding:12px}
+.pt-stats b{display:block;font-size:24px;font-weight:500;letter-spacing:-.03em}
+.pt-stats span{font-size:12.5px;color:#6C6C66}
+.pt-prog{display:flex;align-items:center;gap:12px;font-size:13.5px;color:#6C6C66}
+.pt-meter{flex:1;height:6px;border-radius:9px;background:#E2E2DD;overflow:hidden}
+.pt-meter span{display:block;height:100%;background:#111110;border-radius:9px}
+.pt-cta{display:flex;gap:10px;flex-wrap:wrap}
+.pt-cta:empty{display:none}
+.pt-photo{margin:0;position:relative;border-radius:16px;overflow:hidden;background:#F3F3EF;min-height:340px}
+.pt-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.pt-photo figcaption{position:absolute;right:10px;bottom:8px;font-size:11px;color:#fff;background:rgba(17,17,16,.55);padding:2px 8px;border-radius:99px}
+.pt-card{background:#fff;color:#111110;border-radius:28px;padding:clamp(20px,3vw,32px)}
+.pt-card.pt-dark{background:#111110;color:#fff;display:flex;flex-direction:column;gap:10px}
+.pt-card.pt-dark .pt-lead{max-width:820px}
+/* Recorrido en tres etapas */
+.pt-steps{list-style:none;margin:0 0 18px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pt-steps button{width:100%;display:flex;align-items:center;gap:12px;text-align:left;border:1.5px solid #E2E2DD;background:#fff;color:#111110;border-radius:16px;padding:12px 14px;font:inherit;cursor:pointer}
+.pt-steps button:hover{border-color:#111110}
+.pt-steps button[aria-selected="true"]{background:#111110;border-color:#111110;color:#fff}
+.pt-steps b{display:block;font-weight:500;font-size:15.5px}
+.pt-steps small{display:block;font-size:12.5px;color:#6C6C66}
+.pt-steps button[aria-selected="true"] small{color:#A5A59D}
+.pt-n{width:30px;height:30px;border-radius:50%;background:#DCEEFB;color:#111110;display:grid;place-items:center;font-weight:600;font-size:14px;flex:none}
+/* Filas */
+.pt-body{display:flex;flex-direction:column;gap:8px}
+.pt-row{display:flex;align-items:center;gap:14px;text-align:left;width:100%;border:1.5px solid #E2E2DD;background:#fff;color:#111110;border-radius:16px;padding:12px 16px;font:inherit;text-decoration:none}
+button.pt-row,a.pt-row{cursor:pointer}
+button.pt-row:hover,a.pt-row:hover,.pt-det summary:hover{border-color:#111110}
+.pt-row.done{background:#F7F7F3}
+.pt-row.locked{background:#F3F3EF;border-style:dashed}
+.pt-grow{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.pt-grow b{font-weight:500;font-size:15.5px}
+.pt-grow small{font-size:13.5px;color:#6C6C66}
+.pt-rn{font-family:'JetBrains Mono',ui-monospace,Consolas,monospace;font-size:12.5px;color:#6C6C66;min-width:46px}
+.pt-st{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#F3F3EF;flex:none}
+.pt-row.done .pt-st{background:#111110;color:#fff}
+.pt-tags{display:flex;gap:6px;flex-wrap:wrap}
+.pt-tag{display:inline-flex;align-items:center;gap:4px;font-size:12px;border-radius:99px;padding:3px 10px;background:#F3F3EF;color:#6C6C66}
+.pt-tag.ok{background:#D8F0E2;color:#1F7A4D}
+.pt-tag .pt-ic{width:13px;height:13px}
+.pt-acts{display:flex;gap:6px}
+.pt-btn{display:inline-flex;align-items:center;gap:6px;border:1.5px solid #111110;background:#fff;color:#111110;border-radius:99px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+.pt-btn:hover{background:#DCEEFB}
+/* Teoría en línea (talleres viejos) */
+.pt-det{display:block;padding:0}
+.pt-det summary{display:flex;align-items:center;gap:14px;padding:12px 16px;cursor:pointer;list-style:none;border-radius:14px}
+.pt-det summary::-webkit-details-marker{display:none}
+.pt-det[open] summary{border-bottom:1px solid #E2E2DD;border-radius:14px 14px 0 0}
+.pt-inner{padding:16px 18px;display:flex;flex-direction:column;gap:12px;font-size:15.5px;line-height:1.6}
+.pt-inner .pt-acts{margin-top:4px}
+/* Proyecto final */
+.pt-final{display:flex;flex-direction:column;gap:16px}
+.pt-final-head{display:flex;gap:18px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+.pt-final-head>div{display:flex;flex-direction:column;gap:8px;max-width:720px}
+.pt-h2{font-size:22px;font-weight:500;letter-spacing:-.03em;margin:0}
+.pt-dim{color:#6C6C66;margin:0}
+.pt-parts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.pt-parts li{border:1.5px dashed #E2E2DD;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.pt-parts li.done{border-style:solid;border-color:#111110;background:#F3F3EF}
+.pt-parts small{color:#6C6C66;font-size:13px}
+.pt-note{font-size:13.5px;color:#6C6C66;margin:8px 0 0}
+.pt-note a,.pt-note button{color:inherit}
+@media (max-width:860px){
+  .pt-hero{grid-template-columns:1fr}
+  .pt-photo{min-height:220px;order:-1}
+  .pt-stats{grid-template-columns:repeat(2,1fr)}
+  .pt-steps{grid-template-columns:1fr}
+  .pt-row{flex-wrap:wrap}
+  .pt-acts,.pt-tags{width:100%}
+  .pt-det summary{flex-wrap:wrap}
+}
+/* Mismo ancho que las plataformas nuevas cuando la página muestra la portada */
+.shell:has(> #view > .pt-hero){max-width:1120px;margin-inline:auto;padding-inline:0}

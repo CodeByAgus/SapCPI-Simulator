@@ -28,3 +28,24 @@ alter table public.progress add constraint progress_data_size
 -- rls_auto_enable() es el helper de Supabase que activa RLS en cada tabla nueva (corre como event trigger).
 -- No tiene que poder llamarse desde la API: se quita el permiso a los roles públicos. El trigger sigue funcionando.
 revoke execute on function public.rls_auto_enable() from public, anon, authenticated;
+
+-- Guardar el avance combinándolo con lo que ya está en la base (no lo reemplaza):
+-- así dos pestañas o dos plataformas abiertas a la vez no se pisan lo resuelto.
+create or replace function public.merge_progress(p jsonb)
+returns void
+language sql
+security invoker
+set search_path = ''
+as $$
+  insert into public.progress (user_id, data, updated_at)
+  values ((select auth.uid()), p, now())
+  on conflict (user_id) do update set
+    data = jsonb_build_object(
+      'progress', coalesce(public.progress.data->'progress', '{}'::jsonb) || coalesce(excluded.data->'progress', '{}'::jsonb),
+      'flows',    coalesce(public.progress.data->'flows', '{}'::jsonb)    || coalesce(excluded.data->'flows', '{}'::jsonb),
+      'quiz',     coalesce(public.progress.data->'quiz', '{}'::jsonb)     || coalesce(excluded.data->'quiz', '{}'::jsonb),
+      'free',     coalesce(public.progress.data->'free', '{}'::jsonb)     || coalesce(excluded.data->'free', '{}'::jsonb)),
+    updated_at = now();
+$$;
+revoke all on function public.merge_progress(jsonb) from public, anon;
+grant execute on function public.merge_progress(jsonb) to authenticated;

@@ -30,7 +30,9 @@ const pick = o => ({ progress: o.progress || {}, flows: o.flows || {}, quiz: o.q
 const merge = (a, b) => ({ progress: { ...a.progress, ...b.progress }, flows: { ...a.flows, ...b.flows }, quiz: { ...a.quiz, ...b.quiz }, free: { ...a.free, ...b.free } });
 async function pushCloud() {
   if (!sb || !cloud) return;
-  const { error } = await sb.from('progress').upsert({ user_id: cloud.id, data: pick(cloud), updated_at: new Date().toISOString() });
+  // Combina con lo guardado (merge_progress en supabase/schema.sql) para que dos pestañas no se pisen el avance
+  let { error } = await sb.rpc('merge_progress', { p: pick(cloud) });
+  if (error && /merge_progress|PGRST202|function/i.test(error.message + error.code)) ({ error } = await sb.from('progress').upsert({ user_id: cloud.id, data: pick(cloud), updated_at: new Date().toISOString() }));
   if (error) toast('No se pudo guardar el avance en la nube: ' + error.message);
 }
 const persist = () => {
@@ -48,7 +50,7 @@ async function loadCloud(user) {
 }
 const me = () => cloud || (!sb && db.session && db.users[db.session]) || null;
 const data = () => me() || db.guest;
-const mark = k => { if (!data().progress[k]) { data().progress[k] = true; persist(); } };
+const mark = k => { if (!data().progress[k]) { data().progress[k] = Date.now(); persist(); } };
 
 /* ---------------- Vista: introducción a SAP CPI (el editor de iFlows vive en taller.html) ---------------- */
 const SAP = { href: 'taller.html' };
@@ -60,7 +62,7 @@ function toast(m) { const t = $('#toast'); t.textContent = m; t.hidden = false; 
 // Inicio, Power Automate, Mi avance y la cuenta viven en otras páginas de flowDev
 const HOME = '../index.html';
 function renderNav() {
-  const links = [[HOME, 'Inicio'], ['../conexiones/index.html', 'Conexiones'], [null, 'SAP CPI'], ['../power-automate/index.html', 'Power Automate'], ['../claude-code/index.html', 'Claude Code'], [HOME + '#avance', 'Mi avance']];
+  const links = [[HOME, 'Inicio'], [HOME + '#areas', 'Cursos por área'], ['../cursos/index.html', 'Más cursos'], [HOME + '#avance', 'Mi avance']];
   $('#navLinks').innerHTML = links.map(([href, l]) => href ? `<a href="${href}">${l}</a>` : `<button type="button" data-tab="lecciones" aria-current="page">${l}</button>`).join('');
   const u = me();
   $('#navUser').innerHTML = u
@@ -204,34 +206,19 @@ function sap() {
   else if (tab === 'proyectos') body = `<p class="gtitle" style="margin-top:6px">Escenarios guiados · ${SAP_SCEN.length}</p><div>${SAP_SCEN.map(([id, c, t, s]) => link(id, c, t, s)).join('')}</div><p class="gtitle" style="margin-top:20px">Práctica extra · ${SAP_EXTRA.length}</p><div>${SAP_EXTRA.map(([id, t]) => link(id, 'Extra', t)).join('')}</div>`;
   else if (tab === 'quiz') body = guestNote('quiz') + SAP_QUIZ.map((t, i) => guest() && i >= FREE_QZ ? lockRow(`Clase ${i + 1}`, t, 'quiz') : link(`q-c${i + 1}`, `Clase ${i + 1}`, t)).join('');
   else body = `<div class="grid2" style="align-items:center"><div class="stack"><p class="lead">Abrí el taller de iFlows sin requisitos ni verificación y armá cualquier integración con todos los pasos y adaptadores.</p><p class="dim">Los Receivers responden con la respuesta simulada que les configures, y podés hacer que fallen para probar el manejo de errores.</p><div><a class="btn" href="${href('libre')}">Abrir el editor libre</a></div></div><div class="tiles"><div class="tile">${svg('router')}<p>Router, Multicast, Splitter y Gather</p></div><div class="tile grey">${svg('code')}<p>Groovy Script y Message Mapping</p></div><div class="tile grey">${svg('http')}<p>Adaptadores con respuesta simulada</p></div><div class="tile">${svg('sheets')}<p>Trace con headers, properties y body</p></div></div></div>`;
-  const tabs = [
-    ['lecciones', 'Teoría', `${SAP_LESSONS.length} clases cortas sobre Integration Suite, adaptadores, mapeos, Groovy y seguridad.`],
-    ['proyectos', 'Escenarios', 'Casos guiados que se resuelven en el taller y se verifican paso a paso.'],
-    ['quiz', 'Cuestionarios', 'Un cuestionario por clase para repasar lo que leíste.'],
-    ['libre', 'Modo libre', 'El taller sin requisitos: armá cualquier iFlow y probalo.'],
-  ], cur = tabs.find(t => t[0] === tab) || tabs[0];
-  const stats = [
-    [svg('check'), `${Math.round(n / total * 100)}%`, 'Taller completado', `${n} de ${total} ejercicios resueltos`],
-    [svg('router'), SAP_SCEN.length + SAP_EXTRA.length, 'Escenarios', 'Guiados y de práctica extra'],
-    [svg('doc'), SAP_LESSONS.length, 'Clases', 'Teoría corta, sin relleno'],
-    [svg('sheets'), SAP_QUIZ.length, 'Cuestionarios', 'Uno por cada clase'],
-  ];
-  return `<section class="card hero">
-    <div class="mark-row"><span class="mark lg" data-mark="sap"></span><p class="eyebrow dim">Plataforma</p></div>
-    <h1 class="display">SAP CPI</h1>
-    <span class="pill">iFlows · integración empresarial</span>
-    <p class="lead">${esc(SAP_INTRO)}</p>
-    <div class="row hero-cta"><a class="btn" href="${href((SAP_SCEN.find(s => !done[s[0]]) || SAP_SCEN[0])[0])}">Abrir el taller de iFlows</a><button type="button" class="btn line" data-tab="lecciones">Empezar por la teoría</button></div>
-  </section>
-  <section class="card dark proc">
-    <div class="proc-head"><h2 class="display">Tu avance</h2><p class="lead dim">Lo que resolvés en el taller y lo que leés en la teoría se guarda solo.</p></div>
-    <ol class="proc-steps">${stats.map(([ic, big, t, s], i) => `<li><span class="proc-n">0${i + 1}</span>${ic}<span class="big">${big}</span><b>${t}</b><p>${s}</p></li>`).join('')}</ol>
-  </section>
-  <section class="card" id="contenido">
-    <div class="proc-head"><h2 class="display">${cur[1]}</h2><p class="lead">${cur[2]}</p></div>
-    <div class="tabs" role="tablist">${tabs.map(([k, l]) => `<button type="button" role="tab" data-tab="${k}" aria-selected="${tab === k}">${l}</button>`).join('')}</div>
-    <div class="tab-body">${body}</div>
-  </section>`;
+  // Misma distribución que todas las plataformas (plataforma/portada.js): 1 · Teoría → 2 · Escenarios de prueba → 3 · Proyecto final
+  const T = window.FD_PORTADA, L = T.LEGACY.sap, step = T.stepOf(tab), all = [...SAP_SCEN.map(([id, c, t, sub]) => ({ id, pill: c, t, sub: `Escenario guiado · ${sub}` })), ...SAP_EXTRA.map(([id, t]) => ({ id, pill: 'Práctica extra', t, sub: 'Práctica extra' }))];
+  const next = all.find(x => !done[x.id]);
+  if (step === 'teoria') body = SAP_LESSONS.map(([t, parts], i) => T.lesson({ n: String(i + 1).padStart(2, '0'), title: t, sub: `${parts.length} bloques de lectura · cuestionario en el taller`,
+      read: pr[`sap:L${i}`], quizOk: done[`q-c${i + 1}`], locked: guest() && i >= FREE_LES,
+      inner: `${parts.join('')}<span class="pt-acts"><button type="button" class="btn sm" data-act="read" data-i="${i}">${pr[`sap:L${i}`] ? 'Leída ✓' : 'Marcar como leída'}</button>${guest() && i >= FREE_QZ ? '<button type="button" class="btn line sm" data-auth="registro">Cuestionario (con cuenta)</button>' : `<a class="btn line sm" href="${href(`q-c${i + 1}`)}">Hacer el cuestionario</a>`}</span>` })).join('')
+      + (guest() ? T.note(`Sin cuenta podés ver ${FREE_LES} clases y ${FREE_QZ} cuestionarios. <button type="button" class="linkbtn" data-auth="registro">Creá una cuenta gratis</button> para ver todo y guardar tu avance.`) : '');
+  else if (step === 'escenarios' && tab !== 'libre') body = all.map((x, i) => T.ticket({ num: L.base + i + 1, title: T.cleanTitle(x.t), sub: x.sub, pill: x.pill, done: done[x.id], href: href(x.id) })).join('')
+      + T.note('¿Querés practicar sin un ticket? <button type="button" class="linkbtn" data-tab="libre">Abrí el modo libre</button>: sin requisitos ni verificación.');
+  else if (step === 'final') body = T.final({ title: 'Proyecto final de SAP CPI', brief: 'Un pedido de negocio de Distribuidora Andina resuelto en partes, con pistas de estructura y verificación automática, que termina en un certificado de cumplimiento.', soon: true });
+  return T.page({ mark: 'sap', area: L.area, name: 'SAP CPI', blurb: esc(SAP_INTRO), roles: L.roles, photo: L.photo, step, body, ctx: L.ctx, pct: Math.round(n / total * 100),
+    stats: [[SAP_LESSONS.length, 'clases y cuestionarios'], [all.length, 'escenarios de prueba'], ['Pronto', 'proyecto final'], [`${n}/${total}`, 'completados']],
+    cta: (next ? `<a class="btn" href="${href(next.id)}">Seguir: ${esc(T.cleanTitle(next.t))}</a>` : '') + '<button type="button" class="btn line" data-tab="teoria">Empezar por la teoría</button>' });
 }
 
 /* ---------------- Render y eventos ---------------- */

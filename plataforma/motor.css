@@ -239,3 +239,7 @@ a{color:inherit}
   .tk-state{margin-inline:0}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Ticket: qué clase leer antes (para quien arranca de cero) */
+.before{background:var(--sky);border-radius:14px;padding:12px 14px;font-size:14px;display:flex;flex-direction:column;gap:4px}
+.linkbtn{background:none;border:0;padding:0;color:inherit;text-decoration:underline;font:inherit;cursor:pointer;text-align:left}

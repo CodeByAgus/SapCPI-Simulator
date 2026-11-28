@@ -6,7 +6,7 @@ window.FD_PLATS = [
   "mark": "btp",
   "area": "Integración y automatización",
   "href": "btp/index.html",
-  "lessons": 5,
+  "lessons": 12,
   "parts": 3,
   "esc": [
    [
@@ -37,7 +37,7 @@ window.FD_PLATS = [
   "mark": "abap",
   "area": "Desarrollo",
   "href": "abap/index.html",
-  "lessons": 5,
+  "lessons": 12,
   "parts": 3,
   "esc": [
    [
@@ -68,7 +68,7 @@ window.FD_PLATS = [
   "mark": "s4",
   "area": "Finanzas y operaciones",
   "href": "s4hana/index.html",
-  "lessons": 5,
+  "lessons": 12,
   "parts": 3,
   "esc": [
    [
@@ -99,7 +99,7 @@ window.FD_PLATS = [
   "mark": "knime",
   "area": "Datos",
   "href": "knime/index.html",
-  "lessons": 5,
+  "lessons": 12,
   "parts": 3,
   "esc": [
    [
@@ -130,7 +130,7 @@ window.FD_PLATS = [
   "mark": "pbi",
   "area": "Datos",
   "href": "power-bi/index.html",
-  "lessons": 5,
+  "lessons": 12,
   "parts": 3,
   "esc": [
    [
@@ -161,7 +161,7 @@ window.FD_PLATS = [
   "mark": "sf",
   "area": "Personas y RRHH",
   "href": "successfactors/index.html",
-  "lessons": 5,
+  "lessons": 12,
   "parts": 3,
   "esc": [
    [

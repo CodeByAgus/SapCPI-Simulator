@@ -296,7 +296,9 @@ const pick = o => ({ progress: o.progress || {}, flows: o.flows || {}, quiz: o.q
 const merge = (a, b) => ({ progress: { ...a.progress, ...b.progress }, flows: { ...a.flows, ...b.flows }, quiz: { ...a.quiz, ...b.quiz }, free: { ...a.free, ...b.free } });
 async function pushCloud() {
   if (!sb || !cloud) return;
-  const { error } = await sb.from('progress').upsert({ user_id: cloud.id, data: pick(cloud), updated_at: new Date().toISOString() });
+  // Combina con lo guardado (merge_progress en supabase/schema.sql) para que dos pestañas no se pisen el avance
+  let { error } = await sb.rpc('merge_progress', { p: pick(cloud) });
+  if (error && /merge_progress|PGRST202|function/i.test(error.message + error.code)) ({ error } = await sb.from('progress').upsert({ user_id: cloud.id, data: pick(cloud), updated_at: new Date().toISOString() }));
   if (error) toast('No se pudo guardar el avance en la nube: ' + error.message);
 }
 const persist = () => {
@@ -319,7 +321,7 @@ const TOTAL = pf => P[pf].lessons.length + graded(pf).length + P[pf].quizzes.len
 const validKeys = pf => new Set([...P[pf].lessons.map((_, i) => `${pf}:L${i}`), ...graded(pf).map(j => `${pf}:P:${j.id}`), ...P[pf].quizzes.map(q => `${pf}:Q:${q.id}`)]);
 const doneCount = pf => { const v = validKeys(pf); return Object.keys(data().progress).filter(k => v.has(k)).length; };
 const pct = pf => Math.round(doneCount(pf) / TOTAL(pf) * 100);
-const mark = k => { if (!data().progress[k]) { data().progress[k] = true; persist(); } };
+const mark = k => { if (!data().progress[k]) { data().progress[k] = Date.now(); persist(); } };
 
 /* ---------------- Vistas: la página del curso de conexiones y su taller ---------------- */
 const state = { view: 'platform', pf: 'api', res: null, tab: 'lecciones', proj: null, flow: null, sel: null, run: null, results: null, reveal: new Set(), graded: false, quizId: null, ptab: 'ej', ins: null, tquiz: null, inputRaw: null };
@@ -331,7 +333,7 @@ function go(v, extra = {}) { Object.assign(state, { view: v, sel: null, run: nul
 // Inicio, SAP CPI, Mi avance y la cuenta viven en otras páginas de flowDev
 const HOME = '../index.html';
 function renderNav() {
-  const links = [[HOME, 'Inicio'], [null, 'Conexiones'], ['../sap-cpi/index.html', 'SAP CPI'], ['../power-automate/index.html', 'Power Automate'], ['../claude-code/index.html', 'Claude Code'], [HOME + '#avance', 'Mi avance']];
+  const links = [[HOME, 'Inicio'], [HOME + '#areas', 'Cursos por área'], ['../cursos/index.html', 'Más cursos'], [HOME + '#avance', 'Mi avance']];
   $('#navLinks').innerHTML = links.map(([href, l]) => href ? `<a href="${href}">${l}</a>` : `<button type="button" data-go="api" aria-current="page">${l}</button>`).join('');
   const u = me();
   $('#navUser').innerHTML = u
@@ -361,34 +363,20 @@ function platform() {
       return `<div class="q${g ? (ok ? ' ok' : ' bad') : ''}"><p class="t">${i + 1}. ${esc(q[0])}</p>${order(q).map(k => `<label class="${show && k === 0 ? 'right' : ''}"><input type="radio" name="q${i}" data-q="${i}" data-o="${k}"${ans[i] === k ? ' checked' : ''}><span>${esc(q[1][k])}</span></label>`).join('')}${g || show ? `<p class="why">${g ? (ok ? 'Correcto. ' : 'No es esa. ') : ''}${esc(q[2])}</p>` : ''}<div class="row" style="justify-content:flex-end;margin-top:6px"><button type="button" class="btn line sm" data-act="reveal" data-i="${i}">${show ? 'Ocultar respuesta' : 'Ver respuesta'}</button></div></div>`; }).join('')
       + `<div class="row"><button type="button" class="btn" data-act="grade">Corregir</button>${pr[`${pf}:Q:${quiz.id}`] ? '<span class="pill ok">Aprobado</span>' : ''}</div>`;
   }
-  const tabs = [
-    ['lecciones', 'Teoría', `${p.lessons.length} clases cortas: APIs, HTTP, códigos de estado, JSON, XML, REST, autenticación y otros tipos de conexión.`],
-    ['proyectos', 'Escenarios', 'Pedidos guiados contra la API de una empresa ficticia, que se verifican al instante.'],
-    ['quiz', 'Cuestionarios', 'Un cuestionario por clase para repasar lo que leíste.'],
-    ['libre', 'Modo libre', 'La API de práctica sin requisitos: probá cualquier pedido.'],
-  ], cur = tabs.find(t => t[0] === tab) || tabs[0], done = doneCount(pf);
-  const stats = [
-    [svg('approval'), `${Math.round(done / total * 100)}%`, 'Taller completado', `${done} de ${total} ejercicios resueltos`],
-    [svg('router'), gr.length, 'Escenarios', 'Guiados y de práctica extra'],
-    [svg('csv'), p.lessons.length, 'Clases', 'Teoría corta, sin relleno'],
-    [svg('task'), p.quizzes.length, 'Cuestionarios', 'Uno por cada clase'],
-  ];
-  return `<section class="card hero">
-    <div class="mark-row"><span class="mark lg" data-mark="${pf}"></span><p class="eyebrow dim">Plataforma</p></div>
-    <h1 class="display">${p.name}</h1>
-    <span class="pill">${esc(p.tag)}</span>
-    <p class="lead">${esc(p.intro)}</p>
-    <div class="row hero-cta"><button type="button" class="btn" data-proj="${(gr.find(j => !pr[`${pf}:P:${j.id}`]) || gr[0]).id}">Abrir el ${TALLER[pf].toLowerCase()}</button><button type="button" class="btn line" data-tab="lecciones">Empezar por la teoría</button></div>
-  </section>
-  <section class="card dark proc">
-    <div class="proc-head"><h2 class="display">Tu avance</h2><p class="lead dim">Lo que resolvés en el editor y lo que leés en la teoría se guarda solo.</p></div>
-    <ol class="proc-steps">${stats.map(([ic, big, t, s], i) => `<li><span class="proc-n">0${i + 1}</span>${ic}<span class="big">${big}</span><b>${t}</b><p>${s}</p></li>`).join('')}</ol>
-  </section>
-  <section class="card" id="contenido">
-    <div class="proc-head"><h2 class="display">${cur[1]}</h2><p class="lead">${cur[2]}</p></div>
-    <div class="tabs" role="tablist">${tabs.map(([k, l]) => `<button type="button" role="tab" data-tab="${k}" aria-selected="${tab === k}">${l}</button>`).join('')}</div>
-    <div class="tab-body">${body}</div>
-  </section>`;
+  // Misma distribución que todas las plataformas (plataforma/portada.js): 1 · Teoría → 2 · Escenarios de prueba → 3 · Proyecto final
+  const T = window.FD_PORTADA, L = T.LEGACY[pf], step = T.stepOf(tab), done = doneCount(pf), next = gr.find(j => !pr[`${pf}:P:${j.id}`]);
+  if (step === 'teoria' && !state.quizId) body = p.lessons.map(([t, parts], i) => { const q = p.quizzes[i];
+      return T.lesson({ n: String(i + 1).padStart(2, '0'), title: t, sub: `${parts.length} bloques de lectura${q ? ` · ${q.qs.length} preguntas tipo entrevista` : ''}`,
+        read: pr[`${pf}:L${i}`], quizOk: q && pr[`${pf}:Q:${q.id}`], locked: guest() && i >= FREE_LES,
+        inner: `${parts.join('')}<span class="pt-acts"><button type="button" class="btn sm" data-act="read" data-i="${i}">${pr[`${pf}:L${i}`] ? 'Leída ✓' : 'Marcar como leída'}</button>${q ? (guest() && i >= FREE_QZ ? '<button type="button" class="btn line sm" data-auth="registro">Cuestionario (con cuenta)</button>' : `<button type="button" class="btn line sm" data-quiz="${q.id}">Hacer el cuestionario</button>`) : ''}</span>` }); }).join('')
+      + (guest() ? T.note(`Sin cuenta podés ver ${FREE_LES} clases y ${FREE_QZ} cuestionarios. <button type="button" class="linkbtn" data-auth="registro">Creá una cuenta gratis</button> para ver todo y guardar tu avance.`) : '');
+  else if (step === 'escenarios' && tab !== 'libre') body = gr.map((j, i) => T.ticket({ num: L.base + i + 1, title: T.cleanTitle(j.title), sub: `${j.cat}${j.objectives ? ' · ' + j.objectives[0] : ''}`, pill: j.level, done: pr[`${pf}:P:${j.id}`], attrs: `data-proj="${j.id}"` })).join('')
+      + T.note('¿Querés practicar sin un ticket? <button type="button" class="linkbtn" data-tab="libre">Abrí el modo libre</button>: sin requisitos ni verificación.');
+  else if (step === 'final') body = T.final({ title: `Proyecto final de ${p.name}`, brief: 'Un pedido de negocio de Distribuidora Andina resuelto en partes, con pistas de estructura y verificación automática, que termina en un certificado de cumplimiento.', soon: true });
+  if (state.quizId) body = body.replace('← Cuestionarios', '← Teoría');
+  return T.page({ mark: pf, area: L.area, name: p.name, blurb: esc(p.intro), roles: L.roles, photo: L.photo, step, body, ctx: L.ctx, pct: Math.round(done / TOTAL(pf) * 100),
+    stats: [[p.lessons.length, 'clases y cuestionarios'], [gr.length, 'escenarios de prueba'], ['Pronto', 'proyecto final'], [`${done}/${TOTAL(pf)}`, 'completados']],
+    cta: (next ? `<button type="button" class="btn" data-proj="${next.id}">Seguir: ${esc(T.cleanTitle(next.title))}</button>` : '') + '<button type="button" class="btn line" data-tab="teoria">Empezar por la teoría</button>' });
 }
 /* ---------------- Taller: barra | documentación | pedido y respuesta | panel ---------------- */
 const TALLER = { api: 'Taller de conexiones' };

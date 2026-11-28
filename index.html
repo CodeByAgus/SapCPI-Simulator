@@ -16,14 +16,14 @@
 <meta property="og:url" content="https://flowdev-simulators.vercel.app/">
 <meta property="og:title" content="flowDev · Simulador gratis de herramientas empresariales">
 <meta property="og:description" content="Practicá gratis las herramientas que usan las empresas: SAP CPI, BTP, S/4HANA, ABAP, SuccessFactors, Power Automate, Power BI, KNIME y Claude Code, con tickets reales y proyecto final con certificado.">
-<meta property="og:image" content="https://flowdev-simulators.vercel.app/assets/og-image.png">
+<meta property="og:image" content="https://flowdev-simulators.vercel.app/assets/og/inicio.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="flowDev: simulador gratis de herramientas empresariales">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="flowDev · Simulador gratis de herramientas empresariales">
 <meta name="twitter:description" content="Practicá gratis las herramientas que usan las empresas: SAP CPI, BTP, S/4HANA, ABAP, SuccessFactors, Power Automate, Power BI, KNIME y Claude Code, con tickets reales y proyecto final con certificado.">
-<meta name="twitter:image" content="https://flowdev-simulators.vercel.app/assets/og-image.png">
+<meta name="twitter:image" content="https://flowdev-simulators.vercel.app/assets/og/inicio.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="styles.css?v=24">
+<link rel="stylesheet" href="styles.css?v=29">
 <link rel="stylesheet" href="inicio.css?v=4">
 </head>
 <body>
@@ -44,8 +44,8 @@
     </button>
     <nav class="nav-links" id="navLinks" aria-label="Secciones">
       <button type="button" data-go="home">Inicio</button>
-      <a href="#areas">Áreas</a>
-      <a href="cursos/index.html">Cursos gratis</a>
+      <a href="#areas">Cursos por área</a>
+      <a href="cursos/index.html">Más cursos</a>
       <button type="button" data-go="dash">Mi avance</button>
     </nav>
     <div class="nav-user" id="navUser"></div>
@@ -111,9 +111,9 @@
 
   <!-- Áreas de trabajo -->
   <section class="h-sec" id="areas" aria-labelledby="areasT">
-    <span class="pill light">Áreas</span>
-    <h2 class="display h-sec-t" id="areasT">Elegí tu área de trabajo</h2>
-    <p class="lead dim-l">Cada área agrupa las herramientas de un perfil laboral. Empezá por la que querés sumar a tu CV.</p>
+    <span class="pill light">Cursos por área</span>
+    <h2 class="display h-sec-t" id="areasT">Elegí tu área y empezá el curso</h2>
+    <p class="lead dim-l">Cada área tiene sus cursos completos acá adentro, gratis: teoría desde cero, escenarios de práctica y proyecto final. Empezá por la que querés sumar a tu CV.</p>
   </section>
   <!-- Carrusel de áreas: app.js numera las tarjetas, arma los puntos y las copia para el bucle infinito -->
   <section class="lc h-car" aria-label="Áreas de trabajo">
@@ -216,18 +216,18 @@
     </section>
   </div>
 
-  <!-- Cursos gratis -->
+  <!-- Más cursos (externos) -->
   <section class="h-sec" aria-labelledby="cursosT">
-    <span class="pill light">Cursos gratis</span>
-    <div class="row sb h-sec-row"><h2 class="display h-sec-t" id="cursosT">Cursos gratis con certificado</h2><a class="btn line light" href="cursos/index.html">Ver el catálogo completo →</a></div>
-    <p class="lead dim-l">Una selección revisada a mano: el curso es gratis y el certificado también. Filtrá por nicho.</p>
+    <span class="pill light">Más cursos</span>
+    <div class="row sb h-sec-row"><h2 class="display h-sec-t" id="cursosT">Más cursos gratis, de otras plataformas</h2><a class="btn line light" href="cursos/index.html">Ver el catálogo completo →</a></div>
+    <p class="lead dim-l">Para seguir después de los cursos de flowDev: una selección de cursos externos revisada a mano, con curso y certificado gratis. Filtrá por nicho.</p>
   </section>
   <div class="h-courses" id="homeCursos"></div>
 
   <footer class="card dark h-foot">
     <div class="h-foot-brand"><span class="logo-sm big"><span class="logo-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span><span>flow<b>Dev</b></span></span><p class="dim">Simulador gratuito de herramientas empresariales. Hecho para practicar, sumar experiencia y mostrarla.</p></div>
     <nav aria-label="Áreas"><b>Áreas</b><a href="#areas">Integración y automatización</a><a href="#areas">Desarrollo</a><a href="#areas">Finanzas y operaciones</a><a href="#areas">Datos</a><a href="#areas">Personas y RRHH</a></nav>
-    <nav aria-label="flowDev"><b>flowDev</b><a href="certificado/">Verificar un certificado</a><a href="cursos/index.html">Cursos gratis</a><a href="privacidad.html">Privacidad</a></nav>
+    <nav aria-label="flowDev"><b>flowDev</b><a href="certificado/">Verificar un certificado</a><a href="cursos/index.html">Más cursos</a><a href="privacidad.html">Privacidad</a></nav>
     <nav aria-label="Cuenta"><b>Cuenta</b><a href="#ingreso">Ingresar</a><a href="#registro">Crear cuenta</a><a href="#avance">Mi avance</a></nav>
   </footer>
 </template>
@@ -295,47 +295,42 @@
   </section>
 </template>
 
-<!-- Mi avance -->
+<!-- Mi avance: las áreas que la persona empezó, una debajo de otra -->
 <template id="tplDash">
-  <section class="card flush split dash-head">
-    <div class="side">
-      <p class="eyebrow dim">Mi avance</p>
-      <h1 class="display" data-if="user">Hola, <span data-text="firstName"></span></h1>
-      <h1 class="display" data-if="!user">Tu avance</h1>
-      <p class="lead" data-if="user">Tu progreso se guarda en tu cuenta: seguí desde cualquier dispositivo.</p>
-      <p class="lead" data-if="!user">Estás practicando sin cuenta: el avance queda solo en este navegador y ves 3 clases y 2 cuestionarios por plataforma.</p>
-      <div class="row" data-if="!user"><button class="btn" data-auth="registro">Crear cuenta gratis</button><button class="btn line" data-auth="ingreso">Ingresar</button></div>
-      <div class="row" data-if="canPass"><button type="button" class="btn line sm" data-go="clave">Cambiar contraseña</button></div>
-    </div>
-    <div class="side dark">
-      <div class="dash-total"><span class="dash-pc"><span data-text="pc"></span><small>%</small></span><span class="dim"><span data-text="done"></span> de <span data-text="total"></span> completados</span></div>
-      <div class="meter" data-meter><span></span></div>
-      <div class="dash-mini"></div>
-    </div>
+  <section class="card dash-top">
+    <p class="eyebrow dim">Mi avance</p>
+    <h1 class="display" data-if="user">Hola, <span data-text="firstName"></span></h1>
+    <h1 class="display" data-if="!user">Tu avance</h1>
+    <p class="lead" data-if="user">Tus áreas, de la que usaste último a la primera. Se guarda en tu cuenta: seguí desde cualquier dispositivo.</p>
+    <p class="lead" data-if="!user">Tus áreas, de la que usaste último a la primera. Sin cuenta queda solo en este navegador, y ves 3 clases y 2 cuestionarios por plataforma.</p>
+    <div class="row" data-if="!user"><button class="btn" data-auth="registro">Crear cuenta gratis</button><button class="btn line" data-auth="ingreso">Ingresar</button></div>
+    <div class="row" data-if="canPass"><button type="button" class="btn line sm" data-go="clave">Cambiar contraseña</button></div>
   </section>
-  <section class="grid2 dash-grid"></section>
+  <section class="card dash-empty" data-if="empty">
+    <h2 class="h2">Todavía no hay nada acá</h2>
+    <p class="dim">Cuando termines una clase, un escenario o un cuestionario, tu área aparece acá.</p>
+    <div class="row"><a class="btn" href="#areas">Elegir un área</a></div>
+  </section>
+  <ul class="dash-areas" data-if="!empty" aria-label="Áreas que empezaste, de la última que usaste a la primera"></ul>
 </template>
-<!-- Mi avance: resumen de una plataforma (arriba, en el panel oscuro) -->
-<template id="tplDashMini">
-  <div><span data-text="name"></span><b><span data-text="pc"></span>%</b><div class="meter" data-meter><span></span></div></div>
+<!-- Mi avance: un área -->
+<template id="tplDashArea">
+  <li>
+    <article class="card dash-area">
+      <div class="dash-area-hd"><span class="pill sky">Área</span><span class="small dim">Última vez: <span data-text="when"></span></span></div>
+      <h2 class="h2" data-text="area"></h2>
+      <ul class="dash-boxes"></ul>
+    </article>
+  </li>
 </template>
-<!-- Mi avance: tarjeta de una plataforma -->
-<template id="tplDashCard">
-  <article class="card dash-card">
-    <div class="row" style="justify-content:space-between"><span class="pill" data-text="tag"></span><span class="dim"><span data-text="done"></span>/<span data-text="total"></span></span></div>
-    <h2 class="h2" data-text="name"></h2>
-    <ul class="dash-rows"></ul>
-    <div class="dash-next">
-      <p class="dim" data-if="next">Siguiente</p>
-      <p class="h3" data-if="next" data-text="nextLabel"></p>
-      <p class="h3" data-if="!next">Completaste todos los escenarios.</p>
-      <div class="row"><a class="btn" data-if="next" data-href="nextHref">Continuar</a><a class="btn line" data-href="href">Ver <span data-text="name"></span></a></div>
-    </div>
-  </article>
-</template>
-<!-- Mi avance: una fila (Teoría, Escenarios o Cuestionarios) -->
-<template id="tplDashRow">
-  <li><span data-text="label"></span><span class="dim"><span data-text="done"></span>/<span data-text="total"></span></span><div class="meter" data-meter><span></span></div></li>
+<!-- Mi avance: una plataforma dentro del área -->
+<template id="tplDashBox">
+  <li class="dash-box">
+    <div class="dash-box-name"><b data-text="name"></b><div class="meter" data-meter><span></span></div></div>
+    <span class="dash-box-pc"><span data-text="pc"></span>%</span>
+    <a class="btn sm" data-if="next" data-href="nextHref">Seguir donde lo dejaste</a>
+    <a class="btn line sm" data-if="!next" data-href="href">Completado · ver</a>
+  </li>
 </template>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o" crossorigin="anonymous"></script>
@@ -343,7 +338,7 @@
 <script src="cursos/catalogo.js?v=1"></script>
 <script src="plataforma/catalogo.js?v=1"></script>
 <script src="config.js?v=21"></script>
-<script src="app.js?v=32"></script>
+<script src="app.js?v=37"></script>
 <!-- Vercel Web Analytics (sin cookies) -->
 <script defer src="/_vercel/insights/script.js"></script>
 </body>

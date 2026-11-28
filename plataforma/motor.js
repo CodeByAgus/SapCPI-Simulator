@@ -39,7 +39,9 @@ const pick = o => ({ progress: o.progress || {}, flows: o.flows || {}, quiz: o.q
 const merge = (a, b) => ({ progress: { ...a.progress, ...b.progress }, flows: { ...a.flows, ...b.flows }, quiz: { ...a.quiz, ...b.quiz }, free: { ...a.free, ...b.free } });
 async function pushCloud() {
   if (!sb || !cloud) return;
-  const { error } = await sb.from('progress').upsert({ user_id: cloud.id, data: pick(cloud), updated_at: new Date().toISOString() });
+  // Combina con lo guardado (merge_progress en supabase/schema.sql) para que dos pestañas no se pisen el avance
+  let { error } = await sb.rpc('merge_progress', { p: pick(cloud) });
+  if (error && /merge_progress|PGRST202|function/i.test(error.message + error.code)) ({ error } = await sb.from('progress').upsert({ user_id: cloud.id, data: pick(cloud), updated_at: new Date().toISOString() }));
   if (error) toast('No se pudo guardar el avance en la nube: ' + error.message);
 }
 const persist = () => {
@@ -58,7 +60,7 @@ async function loadCloud(user) {
 const me = () => cloud || (!sb && db.session && db.users[db.session]) || null;
 const data = () => me() || db.guest;
 const pr = () => data().progress;
-const mark = k => { if (!pr()[k]) { pr()[k] = true; persist(); } };
+const mark = k => { if (!pr()[k]) { pr()[k] = Date.now(); persist(); } };
 const K = { L: i => `${P.id}:L${i}`, Q: i => `${P.id}:Q:c${i + 1}`, T: id => `${P.id}:P:${id}`, F: i => `${P.id}:F:${i}` };
 const FREE_LES = 3, FREE_QZ = 2;
 const guest = () => !me();
@@ -70,7 +72,7 @@ const TOTAL = () => P.lessons.length * 2 + P.tickets.length;
 const doneCount = () => P.lessons.filter((_, i) => pr()[K.L(i)]).length + P.lessons.filter((_, i) => pr()[K.Q(i)]).length + ticketsDone();
 
 /* ---------------- Estado de la vista y navegación por hash ---------------- */
-const state = { view: 'inicio', tab: 'escenarios', i: 0, tid: null, part: null, results: null, hints: 0, answers: {}, graded: false, wsTab: 0, cert: null, certErr: '' };
+const state = { view: 'inicio', tab: 'teoria', i: 0, tid: null, part: null, results: null, hints: 0, answers: {}, graded: false, wsTab: 0, cert: null, certErr: '' };
 const view = $('#view');
 let toastT;
 function toast(m) { const t = $('#toast'); t.textContent = m; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 3200); }
@@ -91,7 +93,7 @@ function fromHash() {
 }
 
 function renderNav() {
-  const links = [[HOME, 'Inicio'], [HOME + '#areas', 'Áreas'], ['../cursos/index.html', 'Cursos gratis'], [HOME + '#avance', 'Mi avance']];
+  const links = [[HOME, 'Inicio'], [HOME + '#areas', 'Cursos por área'], ['../cursos/index.html', 'Más cursos'], [HOME + '#avance', 'Mi avance']];
   $('#navLinks').innerHTML = links.map(([href, l]) => `<a href="${href}">${l}</a>`).join('');
   const u = me();
   $('#navUser').innerHTML = u
@@ -102,39 +104,24 @@ function renderNav() {
 /* ---------------- Inicio de la plataforma ---------------- */
 const order = q => { let s = 7; for (const ch of q[0]) s = (Math.imul(s, 31) + ch.charCodeAt(0)) >>> 0; const idx = q[1].map((_, i) => i); for (let i = idx.length - 1; i > 0; i--) { s = (Math.imul(s, 1103515245) + 12345) >>> 0; const k = (s >>> 16) % (i + 1); [idx[i], idx[k]] = [idx[k], idx[i]]; } return idx; };
 const photo = (p, cls = '') => p ? `<figure class="photo ${cls}"><img src="${esc(p.src)}" alt="${esc(p.alt)}" loading="lazy" decoding="async"><figcaption>Foto: ${p.by ? esc(p.by) + ' · ' : ''}Unsplash</figcaption></figure>` : '';
+// Portada con la misma distribución que todas las plataformas (plataforma/portada.js)
 function inicio() {
-  const pc = Math.round(doneCount() / TOTAL() * 100);
-  const tabs = [['escenarios', `Escenarios · ${P.tickets.length}`], ['teoria', `Teoría · ${P.lessons.length}`], ['cuestionarios', `Cuestionarios · ${P.lessons.length}`], ['final', 'Proyecto final']];
-  let body = '';
-  if (state.tab === 'teoria') body = list(P.lessons.map((l, i) => {
-    const locked = guest() && i >= FREE_LES, done = pr()[K.L(i)];
-    return row({ n: String(i + 1).padStart(2, '0'), title: l.t, sub: l.sub || `${l.body.length} bloques · lectura corta`, locked, done, act: locked ? 'data-auth="registro"' : `data-go="clase" data-i="${i}"` });
-  }), guest() ? `Sin cuenta podés ver ${FREE_LES} clases. <a href="${HOME}#registro">Creá una cuenta gratis</a> para ver todo y guardar tu avance.` : '');
-  else if (state.tab === 'cuestionarios') body = list(P.lessons.map((l, i) => {
-    const locked = guest() && i >= FREE_QZ, done = pr()[K.Q(i)];
-    return row({ n: String(i + 1).padStart(2, '0'), title: `Cuestionario: ${l.t}`, sub: `${l.quiz.length} preguntas tipo entrevista`, locked, done, act: locked ? 'data-auth="registro"' : `data-go="quiz" data-i="${i}"` });
-  }), guest() ? `Sin cuenta podés hacer ${FREE_QZ} cuestionarios. <a href="${HOME}#registro">Creá una cuenta gratis</a> para hacer todos.` : '');
-  else if (state.tab === 'final') body = finalCard();
-  else body = list(P.tickets.map((t, i) => row({ n: '#' + t.num, title: t.title, sub: `${t.from} · ${t.prio}`, done: pr()[K.T(t.id)], act: `data-go="ticket" data-tid="${t.id}"`, pill: t.level || `Escenario ${i + 1}` })));
-  return `
-  <section class="card hero-p">
-    <div class="hero-txt">
-      <p class="eyebrow"><span class="mark sm" data-mark="${P.mark}"></span>${esc(P.area)}</p>
-      <h1 class="display">${esc(P.name)}</h1>
-      <p class="lead">${P.blurb}</p>
-      <div class="roles">${P.roles.map(r => `<span class="pill">${esc(r)}</span>`).join('')}</div>
-      <div class="hero-stats">
-        <div><b>${P.tickets.length}</b><span>escenarios</span></div><div><b>${P.lessons.length}</b><span>clases</span></div><div><b>${P.final.parts.length}</b><span>partes del proyecto final</span></div><div><b>~${P.hours} h</b><span>de práctica</span></div>
-      </div>
-      <div class="prog"><div class="meter"><span style="width:${pc}%"></span></div><span>${pc}% completado</span></div>
-    </div>
-    ${photo(P.photo, 'hero-ph')}
-  </section>
-  <section class="card">
-    <div class="tabs" role="tablist">${tabs.map(([k, l]) => `<button type="button" role="tab" data-tab="${k}" aria-selected="${state.tab === k}">${l}</button>`).join('')}</div>
-    ${body}
-  </section>
-  ${P.context ? `<section class="card dark ctx"><div><p class="eyebrow">Para qué se usa en una empresa</p><p class="lead">${P.context}</p></div></section>` : ''}`;
+  const T = window.FD_PORTADA, pc = Math.round(doneCount() / TOTAL() * 100), step = T.stepOf(state.tab);
+  const next = P.tickets.find(t => !pr()[K.T(t.id)]);
+  let body;
+  if (step === 'escenarios') body = P.tickets.map((t, i) => T.ticket({ num: t.num, title: t.title, sub: `${t.from} · ${t.prio}`, pill: t.level || `Escenario ${i + 1}`, done: pr()[K.T(t.id)], attrs: `data-go="ticket" data-tid="${t.id}"` })).join('');
+  else if (step === 'final') { const F = P.final, open = finalOpen();
+    body = T.final({ company: F.company, title: F.title, brief: F.brief, open, total: P.tickets.length, left: P.tickets.length - ticketsDone(),
+      parts: F.parts.map((p, i) => ({ title: p.title, structure: p.structure, done: pr()[K.F(i)] })),
+      action: `<button type="button" class="btn" data-go="final">${partsDone() ? 'Seguir con el proyecto' : 'Empezar el proyecto final'}</button>`,
+      note: `Al aprobar las ${F.parts.length} partes recibís un <b>certificado de cumplimiento</b> con código verificable. Acredita la práctica en flowDev; no es una certificación oficial de ${esc(P.vendor)}.` }); }
+  else body = P.lessons.map((l, i) => T.lesson({ n: String(i + 1).padStart(2, '0'), title: l.t, sub: `${l.body.length} bloques de lectura · ${l.quiz.length} preguntas tipo entrevista`,
+    read: pr()[K.L(i)], quizOk: pr()[K.Q(i)], locked: guest() && i >= FREE_LES,
+    lessonAttrs: `data-go="clase" data-i="${i}"`, quizAttrs: guest() && i >= FREE_QZ ? 'data-auth="registro"' : `data-go="quiz" data-i="${i}"` })).join('')
+    + (guest() ? T.note(`Sin cuenta podés ver ${FREE_LES} clases y ${FREE_QZ} cuestionarios. <a href="${HOME}#registro">Creá una cuenta gratis</a> para ver todo y guardar tu avance.`) : '');
+  return T.page({ mark: P.mark, area: P.area, name: P.name, blurb: P.blurb, roles: P.roles, photo: P.photo && [P.photo.src, P.photo.alt], pct: pc, step, body, ctx: P.context,
+    stats: [[P.lessons.length, 'clases y cuestionarios'], [P.tickets.length, 'escenarios de prueba'], [P.final.parts.length, 'partes del proyecto final'], [`~${P.hours} h`, 'de práctica']],
+    cta: (next ? `<button type="button" class="btn" data-go="ticket" data-tid="${next.id}">Seguir: ticket #${esc(next.num)}</button>` : `<button type="button" class="btn" data-go="final">Ir al proyecto final</button>`) + '<button type="button" class="btn line" data-tab="teoria">Empezar por la teoría</button>' });
 }
 const list = (rows, note) => `<div class="rows">${rows.join('')}</div>${note ? `<p class="note">${note}</p>` : ''}`;
 const row = ({ n, title, sub, locked, done, act, pill }) => `<button type="button" class="rowi${locked ? ' locked' : ''}${done ? ' done' : ''}" ${act}>
@@ -173,7 +160,7 @@ function quiz() {
   if (guest() && state.i >= FREE_QZ) return lockedView('este cuestionario');
   const qs = l.quiz, g = state.graded, right = qs.filter((q, n) => state.answers[n] === 0).length;
   return `<section class="card lesson">
-    <button type="button" class="back" data-go="inicio" data-tab="cuestionarios">← Cuestionarios</button>
+    <button type="button" class="back" data-go="inicio" data-tab="teoria">← Teoría de ${esc(P.name)}</button>
     <p class="eyebrow">Cuestionario ${state.i + 1} · preguntas tipo entrevista</p><h1 class="h1">${esc(l.t)}</h1>
     <ol class="qz">${qs.map((q, n) => `<li><p class="h3">${esc(q[0])}</p><div class="opts">${order(q).map(o => {
       const sel = state.answers[n] === o, cls = g ? (o === 0 ? ' ok' : sel ? ' bad' : '') : sel ? ' sel' : '';
@@ -217,6 +204,7 @@ function ticket() {
     <div class="row sb"><span class="mono">#${esc(t.num)}</span><span class="pill sky">${esc(t.prio)}</span></div>
     <h1 class="h2">${esc(t.title)}</h1>
     <dl class="meta"><dt>Solicitante</dt><dd>${esc(t.from)}</dd><dt>Asignado a</dt><dd>Vos · ${esc(P.role)}</dd><dt>Sistema</dt><dd>${esc(t.system || P.name)}</dd></dl>
+    ${(t.read || []).length ? `<div class="before"><b>Antes de empezar</b><p>Si es tu primera vez, leé ${t.read.map(i => `<button type="button" class="linkbtn" data-go="clase" data-i="${i}">la clase ${i + 1}: ${esc(P.lessons[i]?.t || '')}</button>`).join(' y ')}.</p></div>` : ''}
     <h2 class="h4">Descripción</h2><p class="dim">${t.desc}</p>
     <h2 class="h4">Requisitos</h2><ol class="reqs">${t.reqs.map(r => `<li>${r}</li>`).join('')}</ol>
     ${t.final && t.why ? `<h2 class="h4">Para qué se usa</h2><p class="dim">${esc(t.why)}</p>` : ''}

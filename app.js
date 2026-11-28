@@ -129,7 +129,9 @@ const pick = o => ({ progress: o.progress || {}, flows: o.flows || {}, quiz: o.q
 const merge = (a, b) => ({ progress: { ...a.progress, ...b.progress }, flows: { ...a.flows, ...b.flows }, quiz: { ...a.quiz, ...b.quiz }, free: { ...a.free, ...b.free } });
 async function pushCloud() {
   if (!sb || !cloud) return;
-  const { error } = await sb.from('progress').upsert({ user_id: cloud.id, data: pick(cloud), updated_at: new Date().toISOString() });
+  // Combina con lo guardado (merge_progress en supabase/schema.sql) para que dos pestañas no se pisen el avance
+  let { error } = await sb.rpc('merge_progress', { p: pick(cloud) });
+  if (error && /merge_progress|PGRST202|function/i.test(error.message + error.code)) ({ error } = await sb.from('progress').upsert({ user_id: cloud.id, data: pick(cloud), updated_at: new Date().toISOString() }));
   if (error) toast('No se pudo guardar el avance en la nube: ' + error.message);
 }
 const persist = () => {
@@ -151,7 +153,7 @@ async function hash(text) {
   if (window.crypto?.subtle) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
   let h = 5381; for (const ch of text) h = (Math.imul(h, 33) ^ ch.charCodeAt(0)) >>> 0; return 'x' + h.toString(16);
 }
-const mark = k => { if (!data().progress[k]) { data().progress[k] = true; persist(); } };
+const mark = k => { if (!data().progress[k]) { data().progress[k] = Date.now(); persist(); } };
 
 /* ---------------- Vistas: inicio, cuenta y Mi avance ---------------- */
 const state = { view: 'home', auth: 'registro' };
@@ -298,27 +300,27 @@ function stats() {
   const pr = data().progress, sd = sapSolved(), cnt = (n, f) => Array.from({ length: n }, (_, i) => i).filter(f).length;
   const nextPa = PA.esc.find(([id]) => !pr[`pa:P:${id}`]), nextCc = CC.esc.find(([id]) => !pr[`cc:P:${id}`]), nextApi = API.esc.find(([id]) => !pr[`api:P:${id}`]), nextSap = SAP.esc.find(([id]) => !sd[id]);
   return [
-    { name: 'Conexiones y APIs', mark: 'api', tag: 'Curso base', href: API.href, rows: [
+    { name: 'Conexiones y APIs', area: 'Integración y automatización', pf: 'api', esc: API.esc, mark: 'api', tag: 'Curso base', href: API.href, rows: [
       ['Teoría', cnt(API.lessons, i => pr[`api:L${i}`]), API.lessons],
       ['Ejercicios', API.esc.filter(([id]) => pr[`api:P:${id}`]).length, API.esc.length],
       ['Cuestionarios', cnt(API.quizzes, i => pr[`api:Q:c${i + 1}`]), API.quizzes]],
       next: nextApi ? { label: nextApi[1], href: `${API.href}#ejercicio=${nextApi[0]}` } : null },
-    { name: 'Power Automate', mark: 'pa', tag: 'Cloud flows', href: PA.href, rows: [
+    { name: 'Power Automate', area: 'Integración y automatización', pf: 'pa', esc: PA.esc, mark: 'pa', tag: 'Cloud flows', href: PA.href, rows: [
       ['Teoría', cnt(PA.lessons, i => pr[`pa:L${i}`]), PA.lessons],
       ['Escenarios', PA.esc.filter(([id]) => pr[`pa:P:${id}`]).length, PA.esc.length],
       ['Cuestionarios', cnt(PA.quizzes, i => pr[`pa:Q:c${i + 1}`]), PA.quizzes]],
       next: nextPa ? { label: nextPa[1], href: `${PA.href}#ejercicio=${nextPa[0]}` } : null },
-    { name: 'SAP CPI', mark: 'sap', tag: 'iFlows', href: SAP.href, rows: [
+    { name: 'SAP CPI', area: 'Integración y automatización', pf: 'sap', esc: SAP.esc, mark: 'sap', tag: 'iFlows', href: SAP.href, rows: [
       ['Teoría', cnt(SAP.lessons, i => pr[`sap:L${i}`]), SAP.lessons],
       ['Escenarios', SAP.esc.filter(([id]) => sd[id]).length, SAP.esc.length],
       ['Cuestionarios', cnt(SAP.quizzes, i => sd[`q-c${i + 1}`]), SAP.quizzes]],
       next: nextSap ? { label: nextSap[1], href: `${SAP.taller}#${nextSap[0]}` } : null },
-    { name: 'Claude Code', mark: 'cc', tag: 'Agente de programación', href: CC.href, rows: [
+    { name: 'Claude Code', area: 'Desarrollo', pf: 'cc', esc: CC.esc, mark: 'cc', tag: 'Agente de programación', href: CC.href, rows: [
       ['Teoría', cnt(CC.lessons, i => pr[`cc:L${i}`]), CC.lessons],
       ['Escenarios', CC.esc.filter(([id]) => pr[`cc:P:${id}`]).length, CC.esc.length],
       ['Cuestionarios', cnt(CC.quizzes, i => pr[`cc:Q:c${i + 1}`]), CC.quizzes]],
       next: nextCc ? { label: nextCc[1], href: `${CC.href}#ejercicio=${nextCc[0]}` } : null },
-    ...NEW.map(p => { const nx = p.esc.find(([id]) => !pr[`${p.id}:P:${id}`]), fin = cnt(p.parts, i => pr[`${p.id}:F:${i}`]); return { name: p.name, mark: p.mark, tag: p.area, href: p.href, rows: [
+    ...NEW.map(p => { const nx = p.esc.find(([id]) => !pr[`${p.id}:P:${id}`]), fin = cnt(p.parts, i => pr[`${p.id}:F:${i}`]); return { name: p.name, area: p.area, pf: p.id, esc: p.esc, mark: p.mark, tag: p.area, href: p.href, rows: [
       ['Teoría', cnt(p.lessons, i => pr[`${p.id}:L${i}`]), p.lessons],
       ['Escenarios', p.esc.filter(([id]) => pr[`${p.id}:P:${id}`]).length, p.esc.length],
       ['Cuestionarios', cnt(p.lessons, i => pr[`${p.id}:Q:c${i + 1}`]), p.lessons],
@@ -331,22 +333,49 @@ function pass() {
   const ask = state.view === 'olvido';
   return tpl('tplPass', { ask, passErr: state.passMsg || '' });
 }
+// Mi avance: cada paso guarda la fecha en que se completó (los viejos guardaban true, sin fecha)
+const MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+function when(t) {
+  if (typeof t !== 'number' || !t) return '';
+  const d = new Date(t), now = new Date(), days = Math.round((new Date(now.toDateString()) - new Date(d.toDateString())) / 864e5);
+  if (days <= 0) return 'Hoy';
+  if (days === 1) return 'Ayer';
+  return `${d.getDate()} ${MES[d.getMonth()]}${d.getFullYear() !== now.getFullYear() ? ' ' + d.getFullYear() : ''}`;
+}
+// Qué es cada clave del avance: pf:L0 clase, pf:Q:c1 cuestionario, pf:P:id escenario, pf:F:0 parte del proyecto final
+function stepLabel(p, rest) {
+  let m;
+  if ((m = /^L(\d+)$/.exec(rest))) return `Clase ${+m[1] + 1}`;
+  if ((m = /^Q:c(\d+)$/.exec(rest))) return `Cuestionario ${m[1]}`;
+  if ((m = /^F:(\d+)$/.exec(rest))) return `Proyecto final, parte ${+m[1] + 1}`;
+  if ((m = /^P:(.+)$/.exec(rest))) { const e = p.esc.find(([id]) => id === m[1]); return e ? e[1] : null; }
+  return null;
+}
+function activity(p) {
+  const pr = data().progress, pre = p.pf + ':';
+  return Object.keys(pr).filter(k => k.startsWith(pre) && pr[k])
+    .map(k => ({ label: stepLabel(p, k.slice(pre.length)), t: typeof pr[k] === 'number' ? pr[k] : null }))
+    .filter(a => a.label).sort((a, b) => (b.t || 0) - (a.t || 0));
+}
 function dash() {
-  const u = me(), st = stats(), done = st.reduce((a, p) => a + p.done, 0), total = st.reduce((a, p) => a + p.total, 0), pc = Math.round(done / total * 100);
-  const f = tpl('tplDash', { user: u, canPass: !!(sb && cloud), firstName: u?.name.split(' ')[0], pc, done, total });
-  meter($('[data-meter]', f), done, total);
-  $('.dash-mini', f).append(...st.map(p => {
-    const m = tpl('tplDashMini', { name: p.name, pc: Math.round(p.done / p.total * 100) });
-    meter($('[data-meter]', m), p.done, p.total); return m;
-  }));
-  $('.dash-grid', f).append(...st.map(p => {
-    const c = tpl('tplDashCard', { ...p, nextLabel: p.next?.label, nextHref: p.next?.href });
-    $('.h2', c).insertAdjacentHTML('beforebegin', `<span class="mark" data-mark="${p.mark}"></span>`);
-    $('.dash-rows', c).append(...p.rows.map(([label, d, t]) => {
-      const r = tpl('tplDashRow', { label, done: d, total: t });
-      meter($('[data-meter]', r), d, t); return r;
+  const u = me();
+  // Plataformas que la persona empezó, agrupadas por área; las áreas y las plataformas van de la última actividad a la primera
+  const plats = stats().map(p => { const log = activity(p); return { ...p, last: log[0]?.t || 0 }; })
+    .filter(p => p.done > 0).sort((a, b) => b.last - a.last);
+  const areas = [];
+  for (const p of plats) { let a = areas.find(x => x.area === p.area); if (!a) areas.push(a = { area: p.area, last: p.last, plats: [] }); a.plats.push(p); }
+  const f = tpl('tplDash', { user: u, canPass: !!(sb && cloud), firstName: u?.name.split(' ')[0], empty: !areas.length });
+  const list = $('.dash-areas', f); if (!list) return f;
+  list.append(...areas.map(a => {
+    const s = tpl('tplDashArea', { area: a.area, when: a.last ? when(a.last).toLowerCase() : 'antes' });
+    $('.dash-boxes', s).append(...a.plats.map(p => {
+      const b = tpl('tplDashBox', { ...p, pc: Math.round(p.done / p.total * 100), nextHref: p.next?.href });
+      $('.dash-box', b).insertAdjacentHTML('afterbegin', `<span class="mark" data-mark="${p.mark}"></span>`);
+      meter($('[data-meter]', b), p.done, p.total);
+      const nx = $('.btn', b); if (p.next) nx.setAttribute('aria-label', `Seguir ${p.name}: ${p.next.label}`);
+      return b;
     }));
-    return c;
+    return s;
   }));
   return f;
 }
@@ -367,7 +396,7 @@ const syncSap = () => {
   for (const id of Object.keys(d)) {
     if (!d[id] || id === 'libre') continue;
     const k = id.startsWith('q-') ? `sap:Q:${id.slice(2)}` : `sap:P:${id}`;
-    if (!pr[k]) { pr[k] = true; changed = true; }
+    if (!pr[k]) { pr[k] = Date.now(); changed = true; }
   }
   if (changed) persist();
 };
