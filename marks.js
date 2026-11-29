@@ -32,3 +32,19 @@
   const start = () => { fill(document); new MutationObserver(() => fill(document)).observe(document.body, { childList: true, subtree: true }); };
   document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', start) : start();
 })();
+
+// Créditos de fotos: una sola línea en el pie con las fotos de Unsplash que muestra la página (nunca leyendas bajo las imágenes)
+(() => {
+  const run = () => {
+    const foot = document.querySelector('.foot'); if (!foot) return;
+    const imgs = [...document.querySelectorAll('img[src*="images.unsplash.com"]')];
+    let p = foot.querySelector('.foot-credit');
+    if (!imgs.length) { p?.remove(); return; }
+    const by = [...new Set(imgs.map(i => i.dataset.by).filter(Boolean))];
+    const txt = `Fotos: Unsplash${by.length ? ` (${by.join(', ')})` : ''}.`;
+    if (!p) { p = document.createElement('p'); p.className = 'foot-credit'; foot.append(p); }
+    if (p.textContent !== txt) p.textContent = txt;
+  };
+  const start = () => { run(); let t; new MutationObserver(() => { clearTimeout(t); t = setTimeout(run, 120); }).observe(document.body, { childList: true, subtree: true }); };
+  document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', start) : start();
+})();

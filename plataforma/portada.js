@@ -33,7 +33,7 @@ function page(c) {
       <div class="pt-prog"><div class="pt-meter"><span style="width:${c.pct}%"></span></div><span>${c.pct}% completado</span></div>
       <div class="pt-cta">${c.cta || ''}</div>
     </div>
-    ${c.photo ? `<figure class="pt-photo"><img src="${esc(c.photo[0].startsWith('http') ? c.photo[0] : photoUrl(c.photo[0]))}" alt="${esc(c.photo[1])}" fetchpriority="high" decoding="async"><figcaption>Foto: Unsplash</figcaption></figure>` : ''}
+    ${c.photo ? `<figure class="pt-photo"><img src="${esc(c.photo[0].startsWith('http') ? c.photo[0] : photoUrl(c.photo[0]))}" alt="${esc(c.photo[1])}" fetchpriority="high" decoding="async"></figure>` : ''}
   </section>
   <section class="pt-card" id="contenido">
     <ol class="pt-steps" role="tablist" aria-label="Recorrido">${STEPS.map(([k, n, l, s]) => `<li><button type="button" role="tab" data-tab="${k}" aria-selected="${k === step}"><span class="pt-n">${n}</span><span><b>${l}</b><small>${s}</small></span></button></li>`).join('')}</ol>
@@ -48,6 +48,16 @@ function lesson({ n, title, sub, read, quizOk, locked, lessonAttrs, quizAttrs, i
   if (inner !== undefined) return `<details class="pt-row pt-det${read && quizOk ? ' done' : ''}"><summary><span class="pt-rn">${esc(n)}</span><span class="pt-grow"><b>${esc(title)}</b><small>${esc(sub)}</small></span>${marks}</summary><div class="pt-inner">${inner}</div></details>`;
   return `<div class="pt-row${read && quizOk ? ' done' : ''}"><span class="pt-rn">${esc(n)}</span><span class="pt-grow"><b>${esc(title)}</b><small>${esc(sub)}</small></span>${marks}
     <span class="pt-acts"><button type="button" class="pt-btn" ${lessonAttrs}>${svg('book')}Clase</button><button type="button" class="pt-btn" ${quizAttrs}>${svg('quiz')}Cuestionario</button></span></div>`;
+}
+// Vista de una clase de los módulos con taller propio (igual a la de plataforma/motor.js): volver, título, texto y acciones
+function reader({ name, i, total, title, html, read, quiz, next, nextLocked }) {
+  return `<section class="pt-card pt-lesson">
+    <button type="button" class="pt-back" data-lesson="">← Teoría de ${esc(name)}</button>
+    <p class="pt-kicker">Clase ${i + 1} de ${total}</p><h1 class="pt-h1">${esc(title)}</h1>
+    <div class="pt-inner pt-prose">${html}</div>
+    <div class="pt-acts"><button type="button" class="btn" data-act="read" data-i="${i}">${read ? 'Leída ✓' : 'Marcar como leída'}</button>${quiz || ''}
+    ${next ? (nextLocked ? `<button type="button" class="btn line" data-auth="registro">Siguiente clase (con cuenta)</button>` : `<button type="button" class="btn line" data-lesson="${i + 1}">Siguiente: ${esc(next)}</button>`) : ''}</div>
+  </section>`;
 }
 // Fila de un escenario de prueba (ticket)
 const ticket = ({ num, title, sub, pill, done, attrs, href }) => {
@@ -64,7 +74,7 @@ function final({ company = 'Distribuidora Andina', title, brief, parts = [], ope
   </div>`;
 }
 const note = html => `<p class="pt-note">${html}</p>`;
-window.FD_PORTADA = { page, lesson, ticket, final, note, LEGACY, esc, photoUrl,
+window.FD_PORTADA = { page, lesson, reader, ticket, final, note, LEGACY, esc, photoUrl,
   // Los talleres viejos guardan la pestaña con otros nombres
   stepOf: tab => ({ lecciones: 'teoria', quiz: 'teoria', proyectos: 'escenarios', libre: 'escenarios' }[tab] || tab),
   cleanTitle: t => String(t).replace(/^Ejercicio_\d+:\s*/, '') };

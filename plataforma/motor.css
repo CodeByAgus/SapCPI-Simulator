@@ -76,7 +76,7 @@ a{color:inherit}
 /* Fotos reales (Unsplash) */
 .photo{margin:0;position:relative;border-radius:var(--r-s);overflow:hidden;background:var(--soft);min-height:220px}
 .photo img{width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0}
-.photo figcaption{position:absolute;right:10px;bottom:8px;font-size:11px;color:#fff;background:rgba(17,17,16,.55);padding:2px 8px;border-radius:99px}
+
 
 /* Inicio de la plataforma */
 .hero-p{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:stretch}
@@ -243,3 +243,24 @@ a{color:inherit}
 /* Ticket: qué clase leer antes (para quien arranca de cero) */
 .before{background:var(--sky);border-radius:14px;padding:12px 14px;font-size:14px;display:flex;flex-direction:column;gap:4px}
 .linkbtn{background:none;border:0;padding:0;color:inherit;text-decoration:underline;font:inherit;cursor:pointer;text-align:left}
+
+/* Movimiento: botones que se hunden al hacer clic, tarjetas con enlace que suben 2 px y fotos que se acercan apenas.
+   Nada de esto corre si la persona pidió menos movimiento. */
+@media (prefers-reduced-motion:no-preference){
+  .btn{transition:background .2s,border-color .2s,color .2s,transform .12s ease}
+  .btn:active{transform:translateY(1px) scale(.98)}
+}
+@media (prefers-reduced-motion:no-preference) and (hover:hover){
+  .h-plats a,.h-course,.c-card,a.pt-row,button.pt-row,.dash-box,a.card{transition:transform .2s ease,border-color .2s,background .2s}
+  .h-plats a:hover,.h-course:hover,.c-card:hover,a.pt-row:hover,button.pt-row:hover,.dash-box:hover,a.card:hover{transform:translateY(-2px)}
+  .photo,.pt-photo,.h-cert-pic{overflow:hidden}
+  .photo img,.pt-photo img,.h-cert-ph{transition:transform .5s ease}
+  .photo:hover img,.pt-photo:hover img,.h-cert-pic:hover .h-cert-ph{transform:scale(1.025)}
+}
+
+/* Resultado de cada prueba con el check y la cruz de trazo de la marca */
+.res-ic{width:22px;height:22px;flex:none;fill:none;stroke-width:4.4;stroke-linecap:round;stroke-linejoin:round;overflow:visible;margin-top:0}
+.res-ic.ok{stroke:var(--ok)}
+.res-ic.no{stroke:var(--bad)}
+.crit li.ok{background:var(--ok-soft)}
+@media (prefers-reduced-motion:no-preference){.res-ic{animation:fd-res .3s ease both}@keyframes fd-res{from{opacity:0;transform:scale(.7)}}}

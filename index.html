@@ -32,8 +32,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="styles.css?v=29">
-<link rel="stylesheet" href="inicio.css?v=4">
+<link rel="stylesheet" href="styles.css?v=30">
+<link rel="stylesheet" href="inicio.css?v=7">
 </head>
 <body>
 <div class="shell">
@@ -76,8 +76,8 @@
 
 <!-- Inicio -->
 <template id="tplHome">
-  <!-- Portada: qué es flowDev y un ticket real sobre una foto -->
-  <section class="card h-hero">
+  <!-- Portada: qué es flowDev, con las ondas de la marca de fondo -->
+  <section class="card h-hero" data-enter>
     <div class="h-hero-txt">
       <span class="pill">Simulador de herramientas empresariales</span>
       <h1 class="display">Practicá las herramientas que usan las empresas, <mark>en un entorno de trabajo simulado.</mark></h1>
@@ -88,24 +88,6 @@
         <a class="btn line" href="#areas">Ver áreas de trabajo</a>
       </div>
       <ul class="h-proof"><li><b data-text="nPlat"></b><span>plataformas</span></li><li><b data-text="nEsc"></b><span>escenarios</span></li><li><b>5</b><span>áreas laborales</span></li></ul>
-    </div>
-    <div class="h-desk">
-      <img class="h-desk-ph" src="https://images.unsplash.com/photo-1577401159468-3bbc7ee440b5?auto=format&fit=crop&w=1200&q=70" alt="Hoja de papel clavada en un tablero de corcho" decoding="async" fetchpriority="high">
-      <article class="h-ticket" aria-label="Ejemplo de ticket">
-        <p class="h-t-org">Distribuidora Andina · Mesa de ayuda</p>
-        <div class="row sb"><span class="mono">#1042</span><span class="h-stamp">Prioridad alta</span></div>
-        <p class="h-t-area">Compras · Integración</p>
-        <h2>Los pedidos de la tienda web tienen que llegar al ERP</h2>
-        <p class="h-t-from"><span class="av">MR</span>Marina Ríos · Jefa de Compras</p>
-        <p class="h-t-hand">Si queda andando antes del cierre de mes nos salvás la semana.</p>
-        <p class="h-t-solve"><span class="mark sm" data-mark="sap"></span>Se resuelve en <b>SAP CPI · Taller</b></p>
-      </article>
-      <ul class="h-inbox" aria-label="Otros tickets">
-        <li><span class="mono">#2103</span>Destino hacia la API de cotizaciones<span class="mark sm" data-mark="btp"></span></li>
-        <li><span class="mono">#4102</span>Pedido de compra de yerba y azúcar<span class="mark sm" data-mark="s4"></span></li>
-        <li><span class="mono">#7101</span>Alta de la nueva analista de datos<span class="mark sm" data-mark="sf"></span></li>
-      </ul>
-      <span class="h-credit">Foto: Unsplash</span>
     </div>
   </section>
 
@@ -128,6 +110,7 @@
         <li><a href="btp/index.html"><span class="mark" data-mark="btp"></span><span><b>SAP BTP</b><small>Subcuentas, destinos y Cloud Connector</small></span><span class="ok-pill new">Nuevo</span></a></li>
         <li><a href="conexiones/index.html"><span class="mark" data-mark="api"></span><span><b>Conexiones y APIs</b><small>REST, JSON, autenticación y errores</small></span><span class="ok-pill">Disponible</span></a></li>
       </ul>
+      <ol class="h-flow" aria-label="El recorrido de cada plataforma"><li>Teoría</li><li>Escenarios</li><li>Proyecto final</li></ol>
     </article>
           <span class="lc-cap"></span>
         </li>
@@ -138,6 +121,7 @@
         <li><a href="claude-code/index.html"><span class="mark" data-mark="cc"></span><span><b>Claude Code</b><small>Agente de programación en la terminal</small></span><span class="ok-pill">Disponible</span></a></li>
         <li><a href="abap/index.html"><span class="mark" data-mark="abap"></span><span><b>ABAP</b><small>Programación en SAP</small></span><span class="ok-pill new">Nuevo</span></a></li>
       </ul>
+      <ol class="h-flow" aria-label="El recorrido de cada plataforma"><li>Teoría</li><li>Escenarios</li><li>Proyecto final</li></ol>
     </article>
           <span class="lc-cap"></span>
         </li>
@@ -147,6 +131,7 @@
       <ul class="h-plats">
         <li><a href="s4hana/index.html"><span class="mark" data-mark="s4"></span><span><b>SAP S/4HANA</b><small>Compras, ventas y contabilidad</small></span><span class="ok-pill new">Nuevo</span></a></li>
       </ul>
+      <ol class="h-flow" aria-label="El recorrido de cada plataforma"><li>Teoría</li><li>Escenarios</li><li>Proyecto final</li></ol>
     </article>
           <span class="lc-cap"></span>
         </li>
@@ -157,6 +142,7 @@
         <li><a href="knime/index.html"><span class="mark" data-mark="knime"></span><span><b>KNIME</b><small>Flujos de datos sin código</small></span><span class="ok-pill new">Nuevo</span></a></li>
         <li><a href="power-bi/index.html"><span class="mark" data-mark="pbi"></span><span><b>Power BI</b><small>Tableros, modelo y DAX</small></span><span class="ok-pill new">Nuevo</span></a></li>
       </ul>
+      <ol class="h-flow" aria-label="El recorrido de cada plataforma"><li>Teoría</li><li>Escenarios</li><li>Proyecto final</li></ol>
     </article>
           <span class="lc-cap"></span>
         </li>
@@ -166,6 +152,7 @@
       <ul class="h-plats">
         <li><a href="successfactors/index.html"><span class="mark" data-mark="sf"></span><span><b>SAP SuccessFactors</b><small>Legajos, ingresos y evaluaciones</small></span><span class="ok-pill new">Nuevo</span></a></li>
       </ul>
+      <ol class="h-flow" aria-label="El recorrido de cada plataforma"><li>Teoría</li><li>Escenarios</li><li>Proyecto final</li></ol>
     </article>
           <span class="lc-cap"></span>
         </li>
@@ -334,11 +321,11 @@
 </template>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o" crossorigin="anonymous"></script>
-<script src="marks.js?v=3"></script>
+<script src="marks.js?v=4"></script>
 <script src="cursos/catalogo.js?v=1"></script>
 <script src="plataforma/catalogo.js?v=1"></script>
 <script src="config.js?v=21"></script>
-<script src="app.js?v=37"></script>
+<script src="app.js?v=39"></script>
 <!-- Vercel Web Analytics (sin cookies) -->
 <script defer src="/_vercel/insights/script.js"></script>
 </body>

@@ -27,6 +27,8 @@ const IC = {
   clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
 };
 const ic = (k, cls = '') => `<svg viewBox="0 0 24 24" class="ic ${cls}" aria-hidden="true">${IC[k]}</svg>`;
+// Resultado de cada prueba: el check de trazo de la marca (el brazo largo sale del círculo) o la cruz
+const resIc = ok => `<svg viewBox="0 0 48 48" class="res-ic ${ok ? 'ok' : 'no'}" aria-hidden="true">${ok ? '<circle cx="22" cy="26" r="17"/><path d="M14 26.5l6 6L41.5 9"/>' : '<circle cx="24" cy="24" r="17"/><path d="M18 18l12 12M30 18L18 30"/>'}</svg>`;
 
 /* ---------------- Datos del usuario: mismo formato y misma tabla que el resto de flowDev ---------------- */
 const KEY = 'flowdev-v1';
@@ -103,7 +105,7 @@ function renderNav() {
 
 /* ---------------- Inicio de la plataforma ---------------- */
 const order = q => { let s = 7; for (const ch of q[0]) s = (Math.imul(s, 31) + ch.charCodeAt(0)) >>> 0; const idx = q[1].map((_, i) => i); for (let i = idx.length - 1; i > 0; i--) { s = (Math.imul(s, 1103515245) + 12345) >>> 0; const k = (s >>> 16) % (i + 1); [idx[i], idx[k]] = [idx[k], idx[i]]; } return idx; };
-const photo = (p, cls = '') => p ? `<figure class="photo ${cls}"><img src="${esc(p.src)}" alt="${esc(p.alt)}" loading="lazy" decoding="async"><figcaption>Foto: ${p.by ? esc(p.by) + ' · ' : ''}Unsplash</figcaption></figure>` : '';
+const photo = (p, cls = '') => p ? `<figure class="photo ${cls}"><img src="${esc(p.src)}" alt="${esc(p.alt)}"${p.by ? ` data-by="${esc(p.by)}"` : ''} loading="lazy" decoding="async"></figure>` : '';
 // Portada con la misma distribución que todas las plataformas (plataforma/portada.js)
 function inicio() {
   const T = window.FD_PORTADA, pc = Math.round(doneCount() / TOTAL() * 100), step = T.stepOf(state.tab);
@@ -218,7 +220,7 @@ function ticket() {
     <h2 class="h2">Verificación</h2>
     <p class="dim">${res ? `${nOk} de ${res.length} criterios cumplidos` : `${t.checks.length} criterios · ejecutá la prueba`}</p>
     <div class="meter"><span style="width:${res ? Math.round(nOk / res.length * 100) : 0}%"></span></div>
-    <ul class="crit">${t.checks.map((c, n) => { const r = res?.[n]; return `<li class="${r ? (r.ok ? 'ok' : 'bad') : ''}"><span class="dot">${r?.ok ? ic('check') : ''}</span><span><b>${esc(c.t)}</b>${r && !r.ok && r.why ? `<span class="dim">${esc(r.why)}</span>` : ''}</span></li>`; }).join('')}</ul>
+    <ul class="crit">${t.checks.map((c, n) => { const r = res?.[n]; return `<li class="${r ? (r.ok ? 'ok' : 'bad') : ''}">${r ? resIc(r.ok) : '<span class="dot"></span>'}<span><b>${esc(c.t)}</b>${r && !r.ok && r.why ? `<span class="dim">${esc(r.why)}</span>` : ''}</span></li>`; }).join('')}</ul>
     <button type="button" class="btn big" data-act="run">${ic('play')}Ejecutar prueba</button>
     <button type="button" class="btn line big" data-act="deliver" ${all ? '' : 'disabled'}>${done ? 'Volver a entregar' : 'Entregar ticket'}</button>
     ${res ? `<h3 class="h4">Última prueba</h3><pre class="log">${esc(runLog(t, res))}</pre>` : ''}

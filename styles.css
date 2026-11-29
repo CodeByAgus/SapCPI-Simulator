@@ -166,6 +166,7 @@ textarea{resize:vertical;border-radius:14px}
 /* Mi avance: las áreas una debajo de otra, con un cuadro horizontal por plataforma */
 .dash-top{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
 .dash-empty{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+@media (min-width:760px){.dash-empty{background:var(--paper) url(assets/graficos/trama-puntos.svg) right -30px center/340px auto no-repeat;padding-right:380px}}
 .dash-areas{list-style:none;margin:0;padding:0;display:grid;gap:16px}
 .dash-area{display:flex;flex-direction:column;gap:12px;padding:20px 22px;color:var(--ink)}
 .dash-area-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -196,3 +197,17 @@ a.logo{text-decoration:none}
 .pass-card{max-width:520px;width:100%;margin-inline:auto;display:flex;flex-direction:column;gap:12px}
 .okmsg{color:var(--ok);font-size:14px}
 .okmsg:empty{display:none}
+
+/* Movimiento: botones que se hunden al hacer clic, tarjetas con enlace que suben 2 px y fotos que se acercan apenas.
+   Nada de esto corre si la persona pidió menos movimiento. */
+@media (prefers-reduced-motion:no-preference){
+  .btn{transition:background .2s,border-color .2s,color .2s,transform .12s ease}
+  .btn:active{transform:translateY(1px) scale(.98)}
+}
+@media (prefers-reduced-motion:no-preference) and (hover:hover){
+  .h-plats a,.h-course,.c-card,a.pt-row,button.pt-row,.dash-box,a.card{transition:transform .2s ease,border-color .2s,background .2s}
+  .h-plats a:hover,.h-course:hover,.c-card:hover,a.pt-row:hover,button.pt-row:hover,.dash-box:hover,a.card:hover{transform:translateY(-2px)}
+  .photo,.pt-photo,.h-cert-pic{overflow:hidden}
+  .photo img,.pt-photo img,.h-cert-ph{transition:transform .5s ease}
+  .photo:hover img,.pt-photo:hover img,.h-cert-pic:hover .h-cert-ph{transform:scale(1.025)}
+}

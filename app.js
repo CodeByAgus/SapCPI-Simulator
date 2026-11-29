@@ -271,6 +271,8 @@ function initCarousel() {
 }
 function home() {
   const f = tpl('tplHome', { user: me(), nPlat: 4 + NEW.length, nEsc: TOTAL_ESC });
+  // La portada entra con animación solo la primera vez que se abre en esta visita
+  if (state.entered) $('[data-enter]', f)?.removeAttribute('data-enter'); else state.entered = true;
   homeCursos($('#homeCursos', f));
   buildCarousel(f);
   return f;
@@ -408,7 +410,7 @@ function render() {
   if (state.view === 'clave' && !cloud && !state.recovery) state.view = 'auth';
   view.replaceChildren({ home, auth, dash, olvido: pass, clave: pass }[state.view]());
   state.passMsg = '';
-  if (state.view === 'home') initCarousel(); else if (carKill) { carKill(); carKill = null; }
+  if (state.view === 'home') { initCarousel(); const en = $('[data-enter]'); if (en) setTimeout(() => en.removeAttribute('data-enter'), 2200); /* si la animación no llega a correr, el contenido igual aparece */ } else if (carKill) { carKill(); carKill = null; }
   if (state.view === 'home' && state.scroll) { const el = document.getElementById(state.scroll); state.scroll = null; if (el) requestAnimationFrame(() => el.scrollIntoView({ block: 'start' })); }
 }
 document.addEventListener('click', e => {

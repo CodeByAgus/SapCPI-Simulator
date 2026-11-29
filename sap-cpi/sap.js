@@ -55,6 +55,14 @@ const mark = k => { if (!data().progress[k]) { data().progress[k] = Date.now(); 
 /* ---------------- Vista: introducción a SAP CPI (el editor de iFlows vive en taller.html) ---------------- */
 const SAP = { href: 'taller.html' };
 const state = { tab: 'lecciones' };
+
+// Abrir y cerrar una clase (data-lesson) antes que el resto de los clics; cualquier otra navegación la cierra
+document.addEventListener('click', e => {
+  const l = e.target.closest('[data-lesson]');
+  if (l) { e.stopImmediatePropagation(); state.lessonI = l.dataset.lesson === '' ? null : +l.dataset.lesson; render(); window.scrollTo(0, 0); return; }
+  const h = e.target.closest('[data-href]'); if (h) { e.stopImmediatePropagation(); location.href = h.dataset.href; return; }
+  if (e.target.closest('[data-quiz],[data-tab],[data-proj],[data-go]')) state.lessonI = null;
+}, true);
 const view = $('#view');
 let toastT;
 function toast(m) { const t = $('#toast'); t.textContent = m; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 2800); }
@@ -209,9 +217,17 @@ function sap() {
   // Misma distribución que todas las plataformas (plataforma/portada.js): 1 · Teoría → 2 · Escenarios de prueba → 3 · Proyecto final
   const T = window.FD_PORTADA, L = T.LEGACY.sap, step = T.stepOf(tab), all = [...SAP_SCEN.map(([id, c, t, sub]) => ({ id, pill: c, t, sub: `Escenario guiado · ${sub}` })), ...SAP_EXTRA.map(([id, t]) => ({ id, pill: 'Práctica extra', t, sub: 'Práctica extra' }))];
   const next = all.find(x => !done[x.id]);
+  // Una clase abierta: su propia vista, como en las plataformas nuevas
+  if (step === 'teoria' && state.lessonI != null) {
+    const i = state.lessonI, ls = SAP_LESSONS[i];
+    if (ls && !(guest() && i >= FREE_LES)) return T.reader({ name: 'SAP CPI', i, total: SAP_LESSONS.length, title: ls[0], html: ls[1].join(''), read: pr[`sap:L${i}`],
+      quiz: guest() && i >= FREE_QZ ? '<button type="button" class="btn line" data-auth="registro">Cuestionario (con cuenta)</button>' : `<a class="btn line" href="${href(`q-c${i + 1}`)}">Hacer el cuestionario</a>`,
+      next: SAP_LESSONS[i + 1]?.[0], nextLocked: guest() && i + 1 >= FREE_LES });
+    state.lessonI = null;
+  }
   if (step === 'teoria') body = SAP_LESSONS.map(([t, parts], i) => T.lesson({ n: String(i + 1).padStart(2, '0'), title: t, sub: `${parts.length} bloques de lectura · cuestionario en el taller`,
       read: pr[`sap:L${i}`], quizOk: done[`q-c${i + 1}`], locked: guest() && i >= FREE_LES,
-      inner: `${parts.join('')}<span class="pt-acts"><button type="button" class="btn sm" data-act="read" data-i="${i}">${pr[`sap:L${i}`] ? 'Leída ✓' : 'Marcar como leída'}</button>${guest() && i >= FREE_QZ ? '<button type="button" class="btn line sm" data-auth="registro">Cuestionario (con cuenta)</button>' : `<a class="btn line sm" href="${href(`q-c${i + 1}`)}">Hacer el cuestionario</a>`}</span>` })).join('')
+      lessonAttrs: `data-lesson="${i}"`, quizAttrs: guest() && i >= FREE_QZ ? 'data-auth="registro"' : `data-href="${href(`q-c${i + 1}`)}"` })).join('')
       + (guest() ? T.note(`Sin cuenta podés ver ${FREE_LES} clases y ${FREE_QZ} cuestionarios. <button type="button" class="linkbtn" data-auth="registro">Creá una cuenta gratis</button> para ver todo y guardar tu avance.`) : '');
   else if (step === 'escenarios' && tab !== 'libre') body = all.map((x, i) => T.ticket({ num: L.base + i + 1, title: T.cleanTitle(x.t), sub: x.sub, pill: x.pill, done: done[x.id], href: href(x.id) })).join('')
       + T.note('¿Querés practicar sin un ticket? <button type="button" class="linkbtn" data-tab="libre">Abrí el modo libre</button>: sin requisitos ni verificación.');
