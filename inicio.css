@@ -146,14 +146,12 @@
 .ha-card{scroll-snap-align:start;min-height:336px;border-radius:24px;padding:24px 24px 26px;background:var(--grey);color:var(--paper);display:flex;flex-direction:column;gap:14px;transition:background .25s,color .25s}
 .ha-card.is-active{background:var(--paper);color:var(--ink)}
 .ha-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.ha-n{font-size:11.5px;color:var(--muted-dark);margin:0 0 14px}
-.ha-card.is-active .ha-n{display:none}
 .ha-name{margin:0;font-size:26px;font-weight:400;letter-spacing:-.02em;line-height:1.2}
 .ha-go{width:40px;height:40px;border-radius:50%;border:1.5px solid currentColor;background:transparent;color:inherit;display:grid;place-items:center;padding:0;flex:none}
 .ha-card.is-active .ha-go{border-color:transparent}
-.ha-roles{margin:0;font-size:13px;line-height:1.5;color:#3A3A36;display:none}
-.ha-card.is-active .ha-roles{display:block}
-.ha-plats{list-style:none;margin:auto 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px}
+.ha-roles{margin:0;font-size:13px;line-height:1.5;color:var(--muted-dark)}
+.ha-card.is-active .ha-roles{color:#3A3A36}
+.ha-plats{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px}
 .ha-plats a{display:flex;flex-direction:column;align-items:flex-start;gap:10px;color:inherit;text-decoration:none;font-size:13px}
 .ha-ic{--mark:44px}
 .ha-ic svg rect:first-child{fill:var(--c)!important;stroke:none!important}
