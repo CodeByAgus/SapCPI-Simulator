@@ -33,7 +33,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="styles.css?v=30">
-<link rel="stylesheet" href="inicio.css?v=7">
+<link rel="stylesheet" href="inicio.css?v=9">
 </head>
 <body>
 <div class="shell">
@@ -91,79 +91,43 @@
     </div>
   </section>
 
-  <!-- Áreas de trabajo -->
-  <section class="h-sec" id="areas" aria-labelledby="areasT">
-    <span class="pill light">Cursos por área</span>
-    <h2 class="display h-sec-t" id="areasT">Elegí tu área y empezá el curso</h2>
-    <p class="lead dim-l">Cada área tiene sus cursos completos acá adentro, gratis: teoría desde cero, escenarios de práctica y proyecto final. Empezá por la que querés sumar a tu CV.</p>
-  </section>
-  <!-- Carrusel de áreas: app.js numera las tarjetas, arma los puntos y las copia para el bucle infinito -->
-  <section class="lc h-car" aria-label="Áreas de trabajo">
-    <div class="lc-rail" data-label="Área" tabindex="0" role="region" aria-roledescription="carrusel" aria-label="Áreas de trabajo. Usá las flechas para cambiar.">
-      <ul class="lc-track">
-        <li class="lc-slide" style="width:min(88cqw, 640px)">
-          <article class="card h-area wide">
-      <p class="mono dim">01</p><h3 class="h2 lc-name">Integración y automatización</h3><p class="dim">Analista de integración · Consultor SAP · Automatización de procesos</p>
-      <ul class="h-plats">
-        <li><a href="sap-cpi/index.html"><span class="mark" data-mark="sap"></span><span><b>SAP CPI</b><small>iFlows, mapeos y adaptadores</small></span><span class="ok-pill">Disponible</span></a></li>
-        <li><a href="power-automate/index.html"><span class="mark" data-mark="pa"></span><span><b>Power Automate</b><small>Cloud flows, conectores y aprobaciones</small></span><span class="ok-pill">Disponible</span></a></li>
-        <li><a href="btp/index.html"><span class="mark" data-mark="btp"></span><span><b>SAP BTP</b><small>Subcuentas, destinos y Cloud Connector</small></span><span class="ok-pill new">Nuevo</span></a></li>
-        <li><a href="conexiones/index.html"><span class="mark" data-mark="api"></span><span><b>Conexiones y APIs</b><small>REST, JSON, autenticación y errores</small></span><span class="ok-pill">Disponible</span></a></li>
-      </ul>
-      <ol class="h-flow" aria-label="El recorrido de cada plataforma"><li>Teoría</li><li>Escenarios</li><li>Proyecto final</li></ol>
-    </article>
-          <span class="lc-cap"></span>
-        </li>
-        <li class="lc-slide" style="width:min(78cqw, 400px)">
-          <article class="card h-area">
-      <p class="mono dim">02</p><h3 class="h2 lc-name">Desarrollo</h3><p class="dim">Desarrollador/a jr. · Soporte técnico</p>
-      <ul class="h-plats">
-        <li><a href="claude-code/index.html"><span class="mark" data-mark="cc"></span><span><b>Claude Code</b><small>Agente de programación en la terminal</small></span><span class="ok-pill">Disponible</span></a></li>
-        <li><a href="abap/index.html"><span class="mark" data-mark="abap"></span><span><b>ABAP</b><small>Programación en SAP</small></span><span class="ok-pill new">Nuevo</span></a></li>
-      </ul>
-      <ol class="h-flow" aria-label="El recorrido de cada plataforma"><li>Teoría</li><li>Escenarios</li><li>Proyecto final</li></ol>
-    </article>
-          <span class="lc-cap"></span>
-        </li>
-        <li class="lc-slide" style="width:min(78cqw, 400px)">
-          <article class="card h-area">
-      <p class="mono dim">03</p><h3 class="h2 lc-name">Finanzas y operaciones</h3><p class="dim">Analista contable · Compras · Operaciones</p>
-      <ul class="h-plats">
-        <li><a href="s4hana/index.html"><span class="mark" data-mark="s4"></span><span><b>SAP S/4HANA</b><small>Compras, ventas y contabilidad</small></span><span class="ok-pill new">Nuevo</span></a></li>
-      </ul>
-      <ol class="h-flow" aria-label="El recorrido de cada plataforma"><li>Teoría</li><li>Escenarios</li><li>Proyecto final</li></ol>
-    </article>
-          <span class="lc-cap"></span>
-        </li>
-        <li class="lc-slide" style="width:min(78cqw, 400px)">
-          <article class="card h-area">
-      <p class="mono dim">04</p><h3 class="h2 lc-name">Datos</h3><p class="dim">Analista de datos · BI</p>
-      <ul class="h-plats">
-        <li><a href="knime/index.html"><span class="mark" data-mark="knime"></span><span><b>KNIME</b><small>Flujos de datos sin código</small></span><span class="ok-pill new">Nuevo</span></a></li>
-        <li><a href="power-bi/index.html"><span class="mark" data-mark="pbi"></span><span><b>Power BI</b><small>Tableros, modelo y DAX</small></span><span class="ok-pill new">Nuevo</span></a></li>
-      </ul>
-      <ol class="h-flow" aria-label="El recorrido de cada plataforma"><li>Teoría</li><li>Escenarios</li><li>Proyecto final</li></ol>
-    </article>
-          <span class="lc-cap"></span>
-        </li>
-        <li class="lc-slide" style="width:min(78cqw, 400px)">
-          <article class="card h-area">
-      <p class="mono dim">05</p><h3 class="h2 lc-name">Personas y RRHH</h3><p class="dim">Analista de RRHH · HRIS</p>
-      <ul class="h-plats">
-        <li><a href="successfactors/index.html"><span class="mark" data-mark="sf"></span><span><b>SAP SuccessFactors</b><small>Legajos, ingresos y evaluaciones</small></span><span class="ok-pill new">Nuevo</span></a></li>
-      </ul>
-      <ol class="h-flow" aria-label="El recorrido de cada plataforma"><li>Teoría</li><li>Escenarios</li><li>Proyecto final</li></ol>
-    </article>
-          <span class="lc-cap"></span>
-        </li>
-      </ul>
+  <!-- Áreas de trabajo (diseño 1c): app.js marca la tarjeta activa, mueve el contador y la barra -->
+  <section class="ha" id="areas" aria-labelledby="areasT">
+    <div class="ha-head">
+      <div class="ha-title"><span class="pill light">Cursos por área</span><h2 class="display h-sec-t" id="areasT">Elegí tu área y empezá el curso</h2></div>
+      <div class="ha-ctrl"><span class="mono ha-count"><b>01</b> / 05</span>
+        <button type="button" class="ha-btn" data-ha="prev" aria-label="Área anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6"/></svg></button>
+        <button type="button" class="ha-btn next" data-ha="next" aria-label="Área siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button></div>
     </div>
-    <div class="lc-nav">
-      <button type="button" class="lc-btn" data-car="prev" aria-label="Área anterior">‹</button>
-      <div class="lc-dots" role="group" aria-label="Elegir área"></div>
-      <button type="button" class="lc-btn" data-car="next" aria-label="Área siguiente">›</button>
-    </div>
-    <p class="sr-only" aria-live="polite" id="lcStatus"></p>
+    <ol class="ha-track" aria-label="Áreas de trabajo">
+      <li class="ha-card" data-i="0">
+        <div class="ha-top"><div><p class="mono ha-n">01</p><h3 class="ha-name">Integración y automatización</h3></div><button type="button" class="ha-go" data-ha="go" data-i="0" aria-label="Ver Integración y automatización"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button></div>
+        <p class="ha-roles">Analista de integración · Consultor SAP · Automatización de procesos</p>
+        <ul class="ha-plats" aria-label="Plataformas de Integración y automatización"><li><a href="sap-cpi/index.html"><span class="mark ha-ic" data-mark="sap" style="--c:#0070F2"></span><span>SAP CPI</span></a></li><li><a href="power-automate/index.html"><span class="mark ha-ic" data-mark="pa" style="--c:#8A6CF0"></span><span>Power Automate</span></a></li><li><a href="btp/index.html"><span class="mark ha-ic" data-mark="btp" style="--c:#0070F2"></span><span>SAP BTP</span></a></li><li><a href="conexiones/index.html"><span class="mark ha-ic light" data-mark="api" style="--c:#DCEEFB"></span><span>Conexiones y APIs</span></a></li></ul>
+      </li>
+      <li class="ha-card" data-i="1">
+        <div class="ha-top"><div><p class="mono ha-n">02</p><h3 class="ha-name">Desarrollo</h3></div><button type="button" class="ha-go" data-ha="go" data-i="1" aria-label="Ver Desarrollo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button></div>
+        <p class="ha-roles">Desarrollador/a jr. · Soporte técnico</p>
+        <ul class="ha-plats" aria-label="Plataformas de Desarrollo"><li><a href="claude-code/index.html"><span class="mark ha-ic" data-mark="cc" style="--c:#D97757"></span><span>Claude Code</span></a></li><li><a href="abap/index.html"><span class="mark ha-ic" data-mark="abap" style="--c:#0070F2"></span><span>ABAP</span></a></li></ul>
+      </li>
+      <li class="ha-card" data-i="2">
+        <div class="ha-top"><div><p class="mono ha-n">03</p><h3 class="ha-name">Finanzas y operaciones</h3></div><button type="button" class="ha-go" data-ha="go" data-i="2" aria-label="Ver Finanzas y operaciones"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button></div>
+        <p class="ha-roles">Analista contable · Compras · Operaciones</p>
+        <ul class="ha-plats" aria-label="Plataformas de Finanzas y operaciones"><li><a href="s4hana/index.html"><span class="mark ha-ic" data-mark="s4" style="--c:#0070F2"></span><span>SAP S/4HANA</span></a></li></ul>
+      </li>
+      <li class="ha-card" data-i="3">
+        <div class="ha-top"><div><p class="mono ha-n">04</p><h3 class="ha-name">Datos</h3></div><button type="button" class="ha-go" data-ha="go" data-i="3" aria-label="Ver Datos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button></div>
+        <p class="ha-roles">Analista de datos · BI</p>
+        <ul class="ha-plats" aria-label="Plataformas de Datos"><li><a href="knime/index.html"><span class="mark ha-ic light" data-mark="knime" style="--c:#FFD800"></span><span>KNIME</span></a></li><li><a href="power-bi/index.html"><span class="mark ha-ic light" data-mark="pbi" style="--c:#F2C811"></span><span>Power BI</span></a></li></ul>
+      </li>
+      <li class="ha-card" data-i="4">
+        <div class="ha-top"><div><p class="mono ha-n">05</p><h3 class="ha-name">Personas y RRHH</h3></div><button type="button" class="ha-go" data-ha="go" data-i="4" aria-label="Ver Personas y RRHH"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button></div>
+        <p class="ha-roles">Analista de RRHH · HRIS</p>
+        <ul class="ha-plats" aria-label="Plataformas de Personas y RRHH"><li><a href="successfactors/index.html"><span class="mark ha-ic" data-mark="sf" style="--c:#0070F2"></span><span>SAP SuccessFactors</span></a></li></ul>
+      </li>
+    </ol>
+    <div class="ha-bar" aria-hidden="true"><span style="width:20%"></span></div>
+    <p class="sr-only" aria-live="polite" id="haStatus"></p>
   </section>
 
   <!-- Cómo funciona -->
@@ -325,7 +289,7 @@
 <script src="cursos/catalogo.js?v=1"></script>
 <script src="plataforma/catalogo.js?v=1"></script>
 <script src="config.js?v=21"></script>
-<script src="app.js?v=39"></script>
+<script src="app.js?v=40"></script>
 <!-- Vercel Web Analytics (sin cookies) -->
 <script defer src="/_vercel/insights/script.js"></script>
 </body>

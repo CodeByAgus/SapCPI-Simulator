@@ -53,7 +53,7 @@
 .ok-pill.new{background:var(--ink);color:var(--paper)}
 
 /* Cómo funciona */
-.h-how{display:flex;flex-direction:column;gap:12px;align-items:flex-start;padding:clamp(24px,3.5vw,44px);background-image:url(assets/graficos/ondas-flujo.svg);background-repeat:no-repeat;background-position:right -80px bottom -120px;background-size:480px auto}
+.card.h-how{display:flex;flex-direction:column;gap:12px;align-items:flex-start;padding:clamp(24px,3.5vw,44px);background-image:url(assets/graficos/ondas-flujo.svg);background-repeat:no-repeat;background-position:right -80px bottom -120px;background-size:480px auto}
 .h-steps{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;width:100%}
 .h-steps li{background:#F3F3EF;color:var(--ink);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:8px;align-items:flex-start;min-height:200px}
 .h-steps li .mono{color:var(--sky-3)}
@@ -119,14 +119,6 @@
 
 }
 
-/* Carrusel de áreas (usa el mecanismo .lc-* de styles.css) */
-.h-car{padding:4px 0 0}
-.h-car .lc-track{align-items:stretch}
-.h-car .lc-slide{gap:8px}
-.h-car .h-area{flex:1;grid-column:auto;cursor:inherit;color:var(--ink)}
-.h-car .lc-cap{color:var(--muted-dark);padding-left:6px}
-.h-car .lc-nav{margin-top:12px}
-@media (max-width:560px){.h-car .h-area.wide .h-plats{grid-template-columns:minmax(0,1fr)}}
 
 /* Entrada de la portada: una sola vez, al abrir el sitio (app.js saca data-enter al volver al inicio) */
 @media (prefers-reduced-motion:no-preference){
@@ -138,17 +130,42 @@
   @keyframes fd-up{from{opacity:0;transform:translateY(14px)}}
 }
 
-/* Recorrido de cada área: Teoría → Escenarios → Proyecto final, con un pulso que recorre la línea tres veces */
-.h-flow{list-style:none;margin:14px 0 0;padding:12px 0 0;border-top:1.5px solid var(--line);display:flex;align-items:center;font-size:12.5px;color:var(--muted)}
-.h-flow li{display:flex;align-items:center;gap:6px;white-space:nowrap}
-.h-flow li:not(:last-child){flex:1}
-.h-flow li::before{content:'';width:11px;height:11px;border-radius:50%;border:2px solid var(--ink);box-sizing:border-box;flex:none}
-.h-flow li:last-child::before{background:var(--ink)}
-.h-flow li:not(:last-child)::after{content:'';flex:1;height:2px;margin:0 8px;border-radius:2px;background:var(--line)}
-@media (prefers-reduced-motion:no-preference){
-  .h-flow li:not(:last-child)::after{background:linear-gradient(90deg,transparent,var(--sky-3),transparent) no-repeat -40% 0/40% 100%,var(--line);animation:fd-pulse 1.6s ease-in-out 3}
-  .h-flow li:nth-child(2)::after{animation-delay:.8s}
-  .h-area:hover .h-flow li:not(:last-child)::after{animation-name:fd-pulse-b}
-  @keyframes fd-pulse{to{background-position:140% 0,0 0}}
-  @keyframes fd-pulse-b{to{background-position:140% 0,0 0}}
+/* Áreas: carrusel del diseño 1c. Scroll horizontal con snap; la activa es la de la izquierda */
+.ha{display:flex;flex-direction:column;gap:22px;color:var(--paper);padding:28px clamp(4px,2vw,28px) 0}
+.ha-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.ha-title{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.ha-ctrl{display:flex;align-items:center;gap:10px}
+.ha-count{font-size:13px;color:var(--muted-dark);margin-right:14px}
+.ha-count b{color:var(--paper);font-weight:500}
+.ha-btn{width:44px;height:44px;border-radius:50%;border:1.5px solid #55554F;background:transparent;color:var(--paper);display:grid;place-items:center;padding:0}
+.ha-btn.next{background:var(--sky);border-color:var(--sky);color:var(--ink)}
+.ha-btn svg,.ha-go svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ha-btn:disabled{opacity:.35;cursor:default}
+.ha-track{list-style:none;margin:0;padding:0 calc(100% - min(330px,84%)) 4px 0;display:grid;grid-auto-flow:column;grid-auto-columns:min(330px,84%);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.ha-track::-webkit-scrollbar{display:none}
+.ha-card{scroll-snap-align:start;min-height:336px;border-radius:24px;padding:24px 24px 26px;background:var(--grey);color:var(--paper);display:flex;flex-direction:column;gap:14px;transition:background .25s,color .25s}
+.ha-card.is-active{background:var(--paper);color:var(--ink)}
+.ha-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.ha-n{font-size:11.5px;color:var(--muted-dark);margin:0 0 14px}
+.ha-card.is-active .ha-n{display:none}
+.ha-name{margin:0;font-size:26px;font-weight:400;letter-spacing:-.02em;line-height:1.2}
+.ha-go{width:40px;height:40px;border-radius:50%;border:1.5px solid currentColor;background:transparent;color:inherit;display:grid;place-items:center;padding:0;flex:none}
+.ha-card.is-active .ha-go{border-color:transparent}
+.ha-roles{margin:0;font-size:13px;line-height:1.5;color:#3A3A36;display:none}
+.ha-card.is-active .ha-roles{display:block}
+.ha-plats{list-style:none;margin:auto 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px}
+.ha-plats a{display:flex;flex-direction:column;align-items:flex-start;gap:10px;color:inherit;text-decoration:none;font-size:13px}
+.ha-ic{--mark:44px}
+.ha-ic svg rect:first-child{fill:var(--c)!important;stroke:none!important}
+.ha-ic svg g{stroke:#fff}
+.ha-ic.light svg g{stroke:var(--ink)}
+.ha-bar{height:3px;border-radius:3px;background:var(--grey);position:relative;overflow:hidden}
+.ha-bar span{position:absolute;left:0;top:0;bottom:0;background:var(--paper);border-radius:3px;transition:transform .3s ease}
+@media (prefers-reduced-motion:no-preference) and (hover:hover){
+  .ha-plats a .ha-ic{transition:transform .2s ease}
+  .ha-plats a:hover .ha-ic{transform:translateY(-2px)}
+  .ha-btn,.ha-go{transition:transform .12s ease,background .2s}
+  .ha-btn:active,.ha-go:active{transform:scale(.95)}
 }
+@media (prefers-reduced-motion:reduce){.ha-track{scroll-behavior:auto}.ha-bar span{transition:none}}
+@media (max-width:560px){.ha-ctrl{width:100%;justify-content:flex-end}.ha-name{font-size:22px}.ha-card{min-height:300px}}

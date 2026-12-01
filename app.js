@@ -173,108 +173,45 @@ function renderNav() {
 }
 
 /* ---------------- Landing: qué es flowDev y carrusel infinito de plataformas ---------------- */
-// Mecanismo: tres copias del set, se centra la tarjeta elegida (track en translateX), foco 1 / 0.5 / 0.2,
-// y al salir del set del medio se rebasa sin transición al índice equivalente.
-// Las tarjetas están en index.html (<template id="tplHome">): acá se numeran, se arman los puntos
-// y se agregan dos copias del set (antes y después) para el bucle infinito.
-function buildCarousel(root) {
-  const track = $('.lc-track', root), base = [...track.children], n = base.length, pad = x => String(x).padStart(2, '0');
-  const copy = () => base.map(s => { const c = s.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.setAttribute('inert', ''); return c; });
-  base.forEach((s, i) => { s.dataset.i = i; $('.lc-cap', s).textContent = `${pad(i + 1)} / ${pad(n)}`; });
-  const before = copy(), after = copy();
-  base.forEach((s, i) => {
-    const name = $('.lc-name', s).textContent;
-    s.setAttribute('aria-roledescription', 'diapositiva'); s.setAttribute('aria-label', `${i + 1} de ${n}: ${name}`);
-    const b = document.createElement('button');
-    b.type = 'button'; b.className = 'lc-dot'; b.dataset.car = 'dot'; b.dataset.i = i; b.setAttribute('aria-label', name);
-    $('.lc-dots', root).append(b);
+// Áreas (diseño 1c): carrusel con el scroll del navegador y snap; la tarjeta activa es la que queda a la izquierda.
+// Las flechas mueven de a una, el contador y la barra siguen a la activa, y la flecha de cada tarjeta la activa
+// (en la activa, lleva a su primera plataforma). Con teclado: flechas izquierda/derecha y Tab dentro de las tarjetas.
+function initAreas() {
+  const sec = $('#areas'); if (!sec || !$('.ha-track', sec)) return;
+  const track = $('.ha-track', sec), cards = [...track.children], n = cards.length, pad = x => String(x).padStart(2, '0');
+  const bar = $('.ha-bar span', sec), count = $('.ha-count b', sec), status = $('#haStatus'), prev = $('[data-ha="prev"]', sec), next = $('[data-ha="next"]', sec);
+  const smooth = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  let cur = -1, raf = 0;
+  const name = c => $('.ha-name', c).textContent;
+  const paint = i => {
+    if (i === cur) return; cur = i;
+    cards.forEach((c, k) => {
+      c.classList.toggle('is-active', k === i);
+      $('.ha-go', c).setAttribute('aria-label', k === i ? `Empezar por ${$('.ha-plats a span:last-child', c).textContent}` : `Ver el área ${name(c)}`);
+    });
+    count.textContent = pad(i + 1); bar.style.transform = `translateX(${i * 100}%)`;
+    prev.disabled = i === 0; next.disabled = i === n - 1;
+    status.textContent = `Área ${i + 1} de ${n}: ${name(cards[i])}`;
+  };
+  const left = i => cards[i].offsetLeft - cards[0].offsetLeft;
+  const goTo = i => { i = Math.max(0, Math.min(n - 1, i)); track.scrollTo({ left: left(i), behavior: smooth() }); paint(i); };
+  const nearest = () => { const x = track.scrollLeft; let b = 0; for (let k = 1; k < n; k++) if (Math.abs(left(k) - x) < Math.abs(left(b) - x)) b = k; return b; };
+  track.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => paint(nearest())); }, { passive: true });
+  sec.addEventListener('click', e => {
+    const b = e.target.closest('[data-ha]');
+    if (b) { const a = b.dataset.ha; if (a === 'prev') goTo(cur - 1); else if (a === 'next') goTo(cur + 1); else { const i = +b.dataset.i; if (i === cur) location.href = $('.ha-plats a', cards[i]).href; else goTo(i); } return; }
+    const c = e.target.closest('.ha-card'); if (c && !e.target.closest('a') && +c.dataset.i !== cur) goTo(+c.dataset.i);
   });
-  track.prepend(...before); track.append(...after);
-}
-let carKill = null;
-function initCarousel() {
-  if (carKill) { carKill(); carKill = null; }
-  const rail = $('.lc-rail'); if (!rail) return;
-  const track = $('.lc-track', rail), slides = [...track.children], dots = [...document.querySelectorAll(".lc-dot")], n = dots.length, status = $('#lcStatus');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let idx = n, moving = false, queued = null, timer = null, drag = null, suppressClick = false;
-  const center = i => rail.clientWidth / 2 - slides[i].offsetLeft - slides[i].offsetWidth / 2;
-  const anim = on => { track.style.transition = on && !reduce ? 'transform 500ms ease' : 'none'; slides.forEach(s => { s.style.transition = on && !reduce ? 'opacity 300ms ease-in-out' : 'none'; }); };
-  const paint = () => {
-    slides.forEach((s, i) => { const d = Math.abs(i - idx); s.style.opacity = d === 0 ? 1 : d === 1 ? 0.5 : 0.2; });
-    const l = ((idx % n) + n) % n;
-    dots.forEach((d, i) => d.setAttribute('aria-current', i === l ? 'true' : 'false'));
-    status.textContent = `${rail.dataset.label || 'Plataforma'} ${l + 1} de ${n}: ${dots[l].getAttribute("aria-label")}`;
-  };
-  const place = (dx = 0) => { track.style.transform = `translateX(${center(idx) + dx}px)`; };
-  const rebase = () => { if (idx >= n && idx < 2 * n) return; idx = ((idx % n) + n) % n + n; anim(false); place(); paint(); void track.offsetWidth; anim(true); };
-  const settle = () => { clearTimeout(timer); timer = null; moving = false; rebase(); if (queued) { const q = queued; queued = null; q(); } };
-  function go(target) {
-    if (moving) { queued = () => go(target); return; }
-    if (target === idx) { place(); return; }
-    idx = target; paint(); place();
-    if (reduce) { rebase(); return; }
-    moving = true; timer = setTimeout(settle, 900);
-  }
-  const step = d => { if (moving) { queued = () => go(idx + d); return; } go(idx + d); };
-  const toLogical = l => { if (moving) { queued = () => toLogical(l); return; } const cur = ((idx % n) + n) % n; go(idx + (l - cur)); };
-  // Entradas
-  const onClick = e => {
-    const b = e.target.closest('[data-car]'); if (!b) return;
-    const a = b.dataset.car;
-    if (a === 'prev') step(-1); else if (a === 'next') step(1); else if (a === 'dot') toLogical(+b.dataset.i);
-    else if (a === 'reset') { queued = null; clearTimeout(timer); moving = false; idx = n; anim(false); place(); paint(); void track.offsetWidth; anim(true); }
-  };
-  const nav = $('.lc-nav'); nav.addEventListener('click', onClick);
-  const onEnd = e => { if (e.target === track && e.propertyName === 'transform' && moving) settle(); };
-  track.addEventListener('transitionend', onEnd);
-  const onKey = e => {
-    if (e.key === 'ArrowRight') step(1); else if (e.key === 'ArrowLeft') step(-1);
-    else if (e.key === 'Home') toLogical(0); else if (e.key === 'End') toLogical(n - 1); else return;
-    e.preventDefault();
-  };
-  rail.addEventListener('keydown', onKey);
-  const onFocus = e => { const s = e.target.closest('.lc-slide'); if (s && !s.hasAttribute('inert') && s.dataset.i !== undefined) toLogical(+s.dataset.i); };
-  rail.addEventListener('focusin', onFocus);
-  const down = e => {
-    if (moving || drag || (e.pointerType === 'mouse' && e.button !== 0)) return;
-    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, on: false };
-  };
-  const move = e => {
-    if (!drag || e.pointerId !== drag.id) return;
-    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
-    if (!drag.on) {
-      if (Math.abs(dy) > 8 && Math.abs(dy) > Math.abs(dx)) { drag = null; return; }
-      if (Math.abs(dx) < 8 || Math.abs(dx) <= Math.abs(dy)) return;
-      drag.on = true; try { rail.setPointerCapture(e.pointerId); } catch (_) {} anim(false);
-    }
-    place(dx);
-  };
-  const up = e => {
-    if (!drag || e.pointerId !== drag.id) return;
-    const dx = e.clientX - drag.x, was = drag.on; drag = null;
-    if (!was) return;
-    suppressClick = true; setTimeout(() => { suppressClick = false; }, 0);
-    anim(true);
-    if (Math.abs(dx) > rail.clientWidth / 5) go(idx + (dx < 0 ? 1 : -1)); else place();
-  };
-  const cancel = () => { if (drag?.on) { anim(true); place(); } drag = null; };
-  const eatClick = e => { if (suppressClick) { e.stopPropagation(); e.preventDefault(); } };
-  rail.addEventListener('pointerdown', down); rail.addEventListener('pointermove', move); rail.addEventListener('pointerup', up);
-  rail.addEventListener('pointercancel', cancel); rail.addEventListener('lostpointercapture', cancel); rail.addEventListener('click', eatClick, true);
-  const ro = new ResizeObserver(() => { if (!drag?.on) { anim(false); place(); void track.offsetWidth; anim(true); } });
-  ro.observe(rail);
-  // Primera posición sin transición; se recalcula cuando cargan las fuentes
-  anim(false); place(); paint(); void track.offsetWidth; anim(true);
-  document.fonts?.ready.then(() => { if (rail.isConnected) { anim(false); place(); void track.offsetWidth; anim(true); } });
-  carKill = () => { clearTimeout(timer); queued = null; ro.disconnect(); };
+  track.tabIndex = 0;
+  track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { goTo(cur + 1); e.preventDefault(); } else if (e.key === 'ArrowLeft') { goTo(cur - 1); e.preventDefault(); } });
+  track.addEventListener('focusin', e => { const c = e.target.closest('.ha-card'); if (c && +c.dataset.i !== cur) goTo(+c.dataset.i); });
+  paint(0);
 }
 function home() {
   const f = tpl('tplHome', { user: me(), nPlat: 4 + NEW.length, nEsc: TOTAL_ESC });
   // La portada entra con animación solo la primera vez que se abre en esta visita
   if (state.entered) $('[data-enter]', f)?.removeAttribute('data-enter'); else state.entered = true;
   homeCursos($('#homeCursos', f));
-  buildCarousel(f);
   return f;
 }
 // Cursos gratis destacados: el primero de cada nicho, con filtro por nicho
@@ -410,7 +347,7 @@ function render() {
   if (state.view === 'clave' && !cloud && !state.recovery) state.view = 'auth';
   view.replaceChildren({ home, auth, dash, olvido: pass, clave: pass }[state.view]());
   state.passMsg = '';
-  if (state.view === 'home') { initCarousel(); const en = $('[data-enter]'); if (en) setTimeout(() => en.removeAttribute('data-enter'), 2200); /* si la animación no llega a correr, el contenido igual aparece */ } else if (carKill) { carKill(); carKill = null; }
+  if (state.view === 'home') { initAreas(); const en = $('[data-enter]'); if (en) setTimeout(() => en.removeAttribute('data-enter'), 2200); /* si la animación no llega a correr, el contenido igual aparece */ }
   if (state.view === 'home' && state.scroll) { const el = document.getElementById(state.scroll); state.scroll = null; if (el) requestAnimationFrame(() => el.scrollIntoView({ block: 'start' })); }
 }
 document.addEventListener('click', e => {
