@@ -173,14 +173,15 @@ function renderNav() {
 }
 
 /* ---------------- Landing: qué es flowDev y carrusel infinito de plataformas ---------------- */
-// Áreas (diseño 1c): carrusel con el scroll del navegador y snap; la tarjeta activa es la que queda a la izquierda.
-// Después de la última tarjeta va una copia del set, así al llegar al final se ve la primera; cuando el scroll
-// se detiene sobre una copia, vuelve sin salto a la tarjeta original. Las flechas dan la vuelta en los dos sentidos.
+// Áreas (diseño 1c): carrusel con el scroll del navegador y snap al centro; la tarjeta activa (blanca) es la del medio.
+// Hay una copia del set antes y otra después de las tarjetas originales, así siempre hay tarjetas a los dos lados;
+// cuando el scroll se detiene sobre una copia, vuelve sin salto a la original. Las flechas dan la vuelta.
 // La flecha de cada tarjeta la activa (en la activa, lleva a su primera plataforma). Teclado: flechas y Tab.
 function initAreas() {
   const sec = $('#areas'); if (!sec || !$('.ha-track', sec)) return;
   const track = $('.ha-track', sec), base = [...track.children], n = base.length, pad = x => String(x).padStart(2, '0');
-  base.forEach(c => { const k = c.cloneNode(true); k.setAttribute('aria-hidden', 'true'); k.classList.add('ha-clone'); k.querySelectorAll('a,button').forEach(e => { e.tabIndex = -1; }); track.append(k); });
+  const copy = () => base.map(c => { const k = c.cloneNode(true); k.setAttribute('aria-hidden', 'true'); k.classList.add('ha-clone'); k.querySelectorAll('a,button').forEach(e => { e.tabIndex = -1; }); return k; });
+  track.prepend(...copy()); track.append(...copy());
   const all = [...track.children];
   const bar = $('.ha-bar span', sec), count = $('.ha-count b', sec), status = $('#haStatus');
   const smooth = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
@@ -195,19 +196,19 @@ function initAreas() {
     count.textContent = pad(i + 1); bar.style.transform = `translateX(${i * 100}%)`;
     status.textContent = `Área ${i + 1} de ${n}: ${name(base[i])}`;
   };
-  const left = p => all[p].offsetLeft - all[0].offsetLeft;
-  const jump = p => { track.style.scrollSnapType = 'none'; track.scrollLeft = left(p); void track.offsetWidth; track.style.scrollSnapType = ''; paint(p); };
+  // Scroll que deja la tarjeta p en el centro del carrusel
+  const centerOf = p => { const t = track.getBoundingClientRect(), r = all[p].getBoundingClientRect(); return r.left - t.left + track.scrollLeft + r.width / 2; };
+  const target = p => centerOf(p) - track.clientWidth / 2;
+  const jump = p => { track.style.scrollSnapType = 'none'; track.scrollLeft = target(p); void track.offsetWidth; track.style.scrollSnapType = ''; paint(p); };
   // Mientras dura un movimiento hecho con las flechas no se corrige la posición (lock), para no cortar la animación
-  const goTo = p => { lock = Date.now() + 700; track.scrollTo({ left: left(p), behavior: smooth() }); paint(p); };
-  const step = d => {
-    if (d < 0 && pos === 0) { jump(n); goTo(n - 1); return; } // de la primera a la última: salta a la copia de la primera y retrocede
-    goTo(pos + d);
-  };
-  const nearest = () => { const x = track.scrollLeft; let b = 0; for (let k = 1; k < all.length; k++) if (Math.abs(left(k) - x) < Math.abs(left(b) - x)) b = k; return b; };
+  const goTo = p => { lock = Date.now() + 700; track.scrollTo({ left: target(p), behavior: smooth() }); paint(p); };
+  const nearest = () => { const mid = track.scrollLeft + track.clientWidth / 2; let b = 0, d = Infinity; all.forEach((c, k) => { const e = Math.abs(centerOf(k) - mid); if (e < d) { d = e; b = k; } }); return b; };
+  const home = p => p < n ? p + n : p >= 2 * n ? p - n : p; // la misma tarjeta en el set original
   track.addEventListener('scroll', () => {
     paint(nearest());
-    clearTimeout(settle); settle = setTimeout(function fix() { if (Date.now() < lock) { settle = setTimeout(fix, lock - Date.now()); return; } const p = nearest(); if (p >= n) jump(p - n); }, 160);
+    clearTimeout(settle); settle = setTimeout(function fix() { if (Date.now() < lock) { settle = setTimeout(fix, lock - Date.now()); return; } const p = nearest(); if (home(p) !== p) jump(home(p)); }, 160);
   }, { passive: true });
+  const step = d => { if (home(pos) !== pos) jump(home(pos)); goTo(pos + d); };
   sec.addEventListener('click', e => {
     const b = e.target.closest('[data-ha]');
     if (b && (b.dataset.ha === 'prev' || b.dataset.ha === 'next')) { step(b.dataset.ha === 'next' ? 1 : -1); return; }
@@ -218,8 +219,11 @@ function initAreas() {
   });
   track.tabIndex = 0;
   track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { step(1); e.preventDefault(); } else if (e.key === 'ArrowLeft') { step(-1); e.preventDefault(); } });
-  track.addEventListener('focusin', e => { const c = e.target.closest('.ha-card'); if (c && !c.classList.contains('ha-clone') && all.indexOf(c) !== pos % n) goTo(all.indexOf(c)); });
-  paint(0);
+  track.addEventListener('focusin', e => { const c = e.target.closest('.ha-card'); if (c && !c.classList.contains('ha-clone') && all.indexOf(c) !== pos) goTo(all.indexOf(c)); });
+  jump(n);
+  // Si el ancho cambia (girar el celular, achicar la ventana), la activa vuelve al centro
+  const ro = new ResizeObserver(() => { if (!track.isConnected) { ro.disconnect(); return; } jump(home(pos)); });
+  ro.observe(track);
 }
 
 function home() {
