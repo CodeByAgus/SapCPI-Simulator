@@ -142,8 +142,10 @@
 .ha-card.is-active{background:var(--paper);color:var(--ink)}
 .ha-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 .ha-name{margin:0;font-size:26px;font-weight:400;letter-spacing:-.02em;line-height:1.2}
-.ha-go{width:40px;height:40px;border-radius:50%;border:1.5px solid currentColor;background:transparent;color:inherit;display:grid;place-items:center;padding:0;flex:none}
-.ha-card.is-active .ha-go{border-color:transparent}
+.ha-go{height:38px;border-radius:99px;border:1.5px solid currentColor;background:transparent;color:inherit;display:inline-flex;align-items:center;gap:6px;padding:0 12px 0 14px;font-size:13px;font-weight:500;white-space:nowrap;flex:none}
+.ha-go:hover{background:rgba(255,255,255,.1)}
+.ha-card.is-active .ha-go{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.ha-card.is-active .ha-go:hover{background:#2a2a27}
 .ha-roles{margin:0;font-size:13px;line-height:1.5;color:var(--muted-dark)}
 .ha-card.is-active .ha-roles{color:#3A3A36}
 .ha-plats{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px}

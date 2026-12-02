@@ -192,6 +192,7 @@ function initAreas() {
     all.forEach((c, k) => {
       c.classList.toggle('is-active', k === p);
       $('.ha-go', c).setAttribute('aria-label', k === p ? `Empezar por ${$('.ha-plats a span:last-child', c).textContent}` : `Ver el área ${name(c)}`);
+      $('.ha-go-t', c).textContent = k === p ? 'Empezar' : 'Ver área'; // el botón dice lo que hace
     });
     count.textContent = pad(i + 1); bar.style.transform = `translateX(${i * 100}%)`;
     status.textContent = `Área ${i + 1} de ${n}: ${name(base[i])}`;
