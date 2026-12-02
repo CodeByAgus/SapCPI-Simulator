@@ -176,7 +176,7 @@ function renderNav() {
 // Áreas (diseño 1c): carrusel con el scroll del navegador y snap al centro; la tarjeta activa (blanca) es la del medio.
 // Hay una copia del set antes y otra después de las tarjetas originales, así siempre hay tarjetas a los dos lados;
 // cuando el scroll se detiene sobre una copia, vuelve sin salto a la original. Las flechas dan la vuelta.
-// La flecha de cada tarjeta la activa (en la activa, lleva a su primera plataforma). Teclado: flechas y Tab.
+// "Ver área" abre la pantalla del área; tocar la tarjeta la trae al centro. Teclado: flechas y Tab.
 function initAreas() {
   const sec = $('#areas'); if (!sec || !$('.ha-track', sec)) return;
   const track = $('.ha-track', sec), base = [...track.children], n = base.length, pad = x => String(x).padStart(2, '0');
@@ -191,8 +191,6 @@ function initAreas() {
     if (p === pos) return; pos = p; const i = p % n;
     all.forEach((c, k) => {
       c.classList.toggle('is-active', k === p);
-      $('.ha-go', c).setAttribute('aria-label', k === p ? `Empezar por ${$('.ha-plats a span:last-child', c).textContent}` : `Ver el área ${name(c)}`);
-      $('.ha-go-t', c).textContent = k === p ? 'Empezar' : 'Ver área'; // el botón dice lo que hace
     });
     count.textContent = pad(i + 1); bar.style.transform = `translateX(${i * 100}%)`;
     status.textContent = `Área ${i + 1} de ${n}: ${name(base[i])}`;
@@ -215,8 +213,8 @@ function initAreas() {
     if (b && (b.dataset.ha === 'prev' || b.dataset.ha === 'next')) { step(b.dataset.ha === 'next' ? 1 : -1); return; }
     const c = e.target.closest('.ha-card'); if (!c) return;
     const p = all.indexOf(c);
-    if (b && p === pos) { location.href = $('.ha-plats a', c).href; return; }
-    if ((b || !e.target.closest('a')) && p !== pos) goTo(p);
+    if (b) { location.hash = 'area=' + c.dataset.area; return; } // "Ver área" abre la pantalla del área
+    if (!e.target.closest('a') && p !== pos) goTo(p);
   });
   track.tabIndex = 0;
   track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { step(1); e.preventDefault(); } else if (e.key === 'ArrowLeft') { step(-1); e.preventDefault(); } });
@@ -227,7 +225,85 @@ function initAreas() {
   ro.observe(track);
 }
 
+/* ---------------- Cursos por área: una pantalla por área con sus tecnologías en el orden sugerido ---------------- */
+// what: qué es la herramienta, en palabras simples · how: cómo se practica en flowDev · start: etiqueta para quien arranca de cero
+const AREA_INFO = [
+  { slug: 'integracion', name: 'Integración y automatización', roles: 'Analista de integración · Consultor SAP · Automatización de procesos',
+    intro: 'Hacer que los sistemas de una empresa se hablen entre sí y que las tareas repetitivas pasen solas.',
+    plats: [
+      { k: 'api', start: true, what: 'Cómo se comunican dos sistemas: un pedido HTTP, una respuesta en JSON, la autenticación y los errores. Es la base que usan todas las herramientas de integración.', how: 'Armás pedidos en un cliente HTTP simulado contra una API de práctica y leés lo que responde.' },
+      { k: 'pa', what: 'La herramienta de Microsoft para automatizar tareas entre apps como Outlook, Excel, SharePoint y Teams, sin programar.', how: 'Armás cloud flows en un editor que imita al de Microsoft: un disparador, acciones, condiciones y expresiones.' },
+      { k: 'btp', what: 'La plataforma en la nube de SAP. Ahí se crean los espacios de trabajo, se habilitan servicios y se configuran las conexiones que después usan las integraciones.', how: 'Configurás subcuentas, servicios, destinos, el Cloud Connector y permisos en un cockpit simulado.' },
+      { k: 'sap', what: 'El servicio de SAP para integrar sistemas: recibe un mensaje, lo transforma y lo manda a otro sistema.', how: 'Diseñás iFlows en un lienzo con adaptadores, mapeos y scripts, y los probás con mensajes de ejemplo.' },
+    ] },
+  { slug: 'desarrollo', name: 'Desarrollo', roles: 'Desarrollador/a jr. · Soporte técnico',
+    intro: 'Escribir y mantener el software que usa la empresa, con ayuda de la IA o en el lenguaje propio de SAP.',
+    plats: [
+      { k: 'cc', what: 'Un agente de IA que programa desde la terminal: lee el proyecto, edita archivos y ejecuta comandos con tu permiso.', how: 'Le das instrucciones en una consola simulada y aprendés a pedir bien, planificar, usar skills, permisos y hooks.' },
+      { k: 'abap', what: 'El lenguaje de programación del ERP de SAP, con el que se hacen reportes y reglas de negocio a medida.', how: 'Escribís código en un editor como ABAP Development Tools; el simulador revisa la estructura del código.' },
+    ] },
+  { slug: 'finanzas', name: 'Finanzas y operaciones', roles: 'Analista contable · Compras · Operaciones',
+    intro: 'Registrar lo que pasa en la empresa —compras, ventas, stock y facturas— en el sistema que usan las grandes empresas.',
+    plats: [
+      { k: 's4', what: 'El ERP de SAP, donde las empresas registran compras, ventas, inventario y contabilidad.', how: 'Cargás proveedores, pedidos de compra, entradas de mercancías y facturas en pantallas como las de SAP Fiori.' },
+    ] },
+  { slug: 'datos', name: 'Datos', roles: 'Analista de datos · BI',
+    intro: 'Convertir planillas y bases de datos en reportes y tableros que ayudan a decidir.',
+    plats: [
+      { k: 'knime', what: 'Una herramienta para armar flujos de datos con nodos, sin programar: leer archivos, limpiar, unir y resumir.', how: 'Conectás nodos en un workflow y configurás cada uno para resolver pedidos de reportes.' },
+      { k: 'pbi', what: 'La herramienta de Microsoft para armar tableros: preparar datos, relacionar tablas, calcular medidas y mostrar visuales.', how: 'Pasás por Power Query, el modelo, medidas en DAX y visuales en pantallas como las de Power BI Desktop.' },
+    ] },
+  { slug: 'personas', name: 'Personas y RRHH', roles: 'Analista de RRHH · HRIS',
+    intro: 'Gestionar la vida de cada persona en la empresa: su ingreso, sus cambios de puesto, sus ausencias y sus objetivos.',
+    plats: [
+      { k: 'sf', what: 'El sistema de recursos humanos de SAP: legajos, ingresos, cambios de puesto, ausencias y evaluaciones.', how: 'Completás altas, promociones, vacaciones y objetivos en formularios como los de SuccessFactors.' },
+    ] },
+];
+// Nombre, enlace y tamaño de cada curso, tomados del catálogo de la landing
+const PLAT_FACTS = k => {
+  const old = { api: ['Conexiones y APIs', API], pa: ['Power Automate', PA], sap: ['SAP CPI', SAP], cc: ['Claude Code', CC] }[k];
+  if (old) return { name: old[0], href: old[1].href, lessons: old[1].lessons, esc: old[1].esc.length, final: false };
+  const p = NEW.find(x => x.mark === k);
+  return p && { name: p.name, href: p.href, lessons: p.lessons, esc: p.esc.length, final: true };
+};
+const escH = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function area() {
+  const a = AREA_INFO.find(x => x.slug === state.area) || AREA_INFO[0];
+  const f = document.createDocumentFragment(), wrap = document.createElement('div');
+  wrap.innerHTML = `
+  <section class="card ar-head">
+    <a class="ar-back" href="#areas">← Cursos por área</a>
+    <span class="pill">Área</span>
+    <h1 class="display ar-t">${escH(a.name)}</h1>
+    <p class="lead">${escH(a.intro)}</p>
+    <p class="ar-roles"><span class="dim">Puestos donde se usa:</span> ${escH(a.roles)}</p>
+  </section>
+  <section class="card ar-list" aria-labelledby="arOrd">
+    <h2 class="h2" id="arOrd">${a.plats.length > 1 ? 'Por dónde empezar' : 'El curso de esta área'}</h2>
+    <ol class="ar-steps">${a.plats.map((p, i) => { const x = PLAT_FACTS(p.k); return `
+      <li class="ar-item">
+        <span class="ar-n mono">${String(i + 1).padStart(2, '0')}</span>
+        <span class="mark" data-mark="${p.k}"></span>
+        <div class="ar-body">
+          <div class="ar-name"><h3>${escH(x.name)}</h3>${p.start ? '<span class="pill fill">Empezá de cero</span>' : ''}</div>
+          <p>${escH(p.what)}</p>
+          <p class="ar-how"><b>Cómo lo practicás:</b> ${escH(p.how)}</p>
+          <p class="ar-meta mono">${x.lessons} clases · ${x.esc} escenarios · ${x.final ? 'proyecto final con certificado' : 'proyecto final: pronto'}</p>
+        </div>
+        <a class="btn${i === 0 ? '' : ' line'}" href="${x.href}">${i === 0 ? 'Empezar' : 'Ver curso'}</a>
+      </li>`; }).join('')}
+    </ol>
+    <p class="ar-foot dim">Cada curso tiene el mismo recorrido: <b>Teoría</b> → <b>Escenarios de prueba</b> → <b>Proyecto final</b>. Podés hacerlos en el orden que quieras.</p>
+  </section>
+  <nav class="ar-other" aria-label="Otras áreas"><span>Otras áreas</span>${AREA_INFO.filter(x => x !== a).map(x => `<a href="#area=${x.slug}">${escH(x.name)}</a>`).join('')}</nav>`;
+  f.append(...wrap.childNodes);
+  document.title = `${a.name} · Cursos por área · flowDev`;
+  return f;
+}
+
+const HOME_TITLE = document.title;
 function home() {
+  document.title = HOME_TITLE;
   const f = tpl('tplHome', { user: me(), nPlat: 4 + NEW.length, nEsc: TOTAL_ESC });
   // La portada entra con animación solo la primera vez que se abre en esta visita
   if (state.entered) $('[data-enter]', f)?.removeAttribute('data-enter'); else state.entered = true;
@@ -365,7 +441,7 @@ function render() {
   $('.shell').classList.toggle('full', state.view === 'home');
   if ((state.view === 'olvido' || state.view === 'clave') && !sb) state.view = 'auth';
   if (state.view === 'clave' && !cloud && !state.recovery) state.view = 'auth';
-  view.replaceChildren({ home, auth, dash, olvido: pass, clave: pass }[state.view]());
+  view.replaceChildren({ home, auth, dash, area, olvido: pass, clave: pass }[state.view]());
   state.passMsg = '';
   if (state.view === 'home') { initAreas(); const en = $('[data-enter]'); if (en) setTimeout(() => en.removeAttribute('data-enter'), 2200); /* si la animación no llega a correr, el contenido igual aparece */ }
   if (state.view === 'home' && state.scroll) { const el = document.getElementById(state.scroll); state.scroll = null; if (el) requestAnimationFrame(() => el.scrollIntoView({ block: 'start' })); }
@@ -448,6 +524,7 @@ const fromHash = () => {
   if (h === 'sap') { location.replace(SAP.href); return; }
   if (h === 'registro' || h === 'ingreso') Object.assign(state, { view: 'auth', auth: h });
   else if (h === 'avance') state.view = 'dash';
+  else if (h.startsWith('area=')) Object.assign(state, { view: 'area', area: h.slice(5) });
   else { state.view = 'home'; if (h === 'areas') state.scroll = 'areas'; }
   render();
   if (h !== 'areas') window.scrollTo(0, 0);
