@@ -141,7 +141,7 @@
 .ha-btn.next{background:var(--sky);border-color:var(--sky);color:var(--ink)}
 .ha-btn svg,.ha-go svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .ha-btn:disabled{opacity:.35;cursor:default}
-.ha-track{list-style:none;margin:0;padding:0 calc(100% - min(330px,84%)) 4px 0;display:grid;grid-auto-flow:column;grid-auto-columns:min(330px,84%);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.ha-track{list-style:none;margin:0;padding:0 0 4px;display:grid;grid-auto-flow:column;grid-auto-columns:min(330px,84%);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 .ha-track::-webkit-scrollbar{display:none}
 .ha-card{scroll-snap-align:start;min-height:336px;border-radius:24px;padding:24px 24px 26px;background:var(--grey);color:var(--paper);display:flex;flex-direction:column;gap:14px;transition:background .25s,color .25s}
 .ha-card.is-active{background:var(--paper);color:var(--ink)}

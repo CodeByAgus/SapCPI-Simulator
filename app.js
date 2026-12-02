@@ -174,40 +174,54 @@ function renderNav() {
 
 /* ---------------- Landing: qué es flowDev y carrusel infinito de plataformas ---------------- */
 // Áreas (diseño 1c): carrusel con el scroll del navegador y snap; la tarjeta activa es la que queda a la izquierda.
-// Las flechas mueven de a una, el contador y la barra siguen a la activa, y la flecha de cada tarjeta la activa
-// (en la activa, lleva a su primera plataforma). Las flechas dan la vuelta: de la última pasa a la primera y al revés.
-// Con teclado: flechas izquierda/derecha y Tab dentro de las tarjetas.
+// Después de la última tarjeta va una copia del set, así al llegar al final se ve la primera; cuando el scroll
+// se detiene sobre una copia, vuelve sin salto a la tarjeta original. Las flechas dan la vuelta en los dos sentidos.
+// La flecha de cada tarjeta la activa (en la activa, lleva a su primera plataforma). Teclado: flechas y Tab.
 function initAreas() {
   const sec = $('#areas'); if (!sec || !$('.ha-track', sec)) return;
-  const track = $('.ha-track', sec), cards = [...track.children], n = cards.length, pad = x => String(x).padStart(2, '0');
-  const bar = $('.ha-bar span', sec), count = $('.ha-count b', sec), status = $('#haStatus'), prev = $('[data-ha="prev"]', sec), next = $('[data-ha="next"]', sec);
+  const track = $('.ha-track', sec), base = [...track.children], n = base.length, pad = x => String(x).padStart(2, '0');
+  base.forEach(c => { const k = c.cloneNode(true); k.setAttribute('aria-hidden', 'true'); k.classList.add('ha-clone'); k.querySelectorAll('a,button').forEach(e => { e.tabIndex = -1; }); track.append(k); });
+  const all = [...track.children];
+  const bar = $('.ha-bar span', sec), count = $('.ha-count b', sec), status = $('#haStatus');
   const smooth = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
-  let cur = -1, raf = 0;
+  let pos = -1, settle = 0, lock = 0;
   const name = c => $('.ha-name', c).textContent;
-  const paint = i => {
-    if (i === cur) return; cur = i;
-    cards.forEach((c, k) => {
-      c.classList.toggle('is-active', k === i);
-      $('.ha-go', c).setAttribute('aria-label', k === i ? `Empezar por ${$('.ha-plats a span:last-child', c).textContent}` : `Ver el área ${name(c)}`);
+  const paint = p => {
+    if (p === pos) return; pos = p; const i = p % n;
+    all.forEach((c, k) => {
+      c.classList.toggle('is-active', k === p);
+      $('.ha-go', c).setAttribute('aria-label', k === p ? `Empezar por ${$('.ha-plats a span:last-child', c).textContent}` : `Ver el área ${name(c)}`);
     });
     count.textContent = pad(i + 1); bar.style.transform = `translateX(${i * 100}%)`;
-    status.textContent = `Área ${i + 1} de ${n}: ${name(cards[i])}`;
+    status.textContent = `Área ${i + 1} de ${n}: ${name(base[i])}`;
   };
-  const left = i => cards[i].offsetLeft - cards[0].offsetLeft;
-  const goTo = i => { i = (i + n) % n; // da la vuelta: después de la última viene la primera
-    track.scrollTo({ left: left(i), behavior: smooth() }); paint(i); };
-  const nearest = () => { const x = track.scrollLeft; let b = 0; for (let k = 1; k < n; k++) if (Math.abs(left(k) - x) < Math.abs(left(b) - x)) b = k; return b; };
-  track.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => paint(nearest())); }, { passive: true });
+  const left = p => all[p].offsetLeft - all[0].offsetLeft;
+  const jump = p => { track.style.scrollSnapType = 'none'; track.scrollLeft = left(p); void track.offsetWidth; track.style.scrollSnapType = ''; paint(p); };
+  // Mientras dura un movimiento hecho con las flechas no se corrige la posición (lock), para no cortar la animación
+  const goTo = p => { lock = Date.now() + 700; track.scrollTo({ left: left(p), behavior: smooth() }); paint(p); };
+  const step = d => {
+    if (d < 0 && pos === 0) { jump(n); goTo(n - 1); return; } // de la primera a la última: salta a la copia de la primera y retrocede
+    goTo(pos + d);
+  };
+  const nearest = () => { const x = track.scrollLeft; let b = 0; for (let k = 1; k < all.length; k++) if (Math.abs(left(k) - x) < Math.abs(left(b) - x)) b = k; return b; };
+  track.addEventListener('scroll', () => {
+    paint(nearest());
+    clearTimeout(settle); settle = setTimeout(function fix() { if (Date.now() < lock) { settle = setTimeout(fix, lock - Date.now()); return; } const p = nearest(); if (p >= n) jump(p - n); }, 160);
+  }, { passive: true });
   sec.addEventListener('click', e => {
     const b = e.target.closest('[data-ha]');
-    if (b) { const a = b.dataset.ha; if (a === 'prev') goTo(cur - 1); else if (a === 'next') goTo(cur + 1); else { const i = +b.dataset.i; if (i === cur) location.href = $('.ha-plats a', cards[i]).href; else goTo(i); } return; }
-    const c = e.target.closest('.ha-card'); if (c && !e.target.closest('a') && +c.dataset.i !== cur) goTo(+c.dataset.i);
+    if (b && (b.dataset.ha === 'prev' || b.dataset.ha === 'next')) { step(b.dataset.ha === 'next' ? 1 : -1); return; }
+    const c = e.target.closest('.ha-card'); if (!c) return;
+    const p = all.indexOf(c);
+    if (b && p === pos) { location.href = $('.ha-plats a', c).href; return; }
+    if ((b || !e.target.closest('a')) && p !== pos) goTo(p);
   });
   track.tabIndex = 0;
-  track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { goTo(cur + 1); e.preventDefault(); } else if (e.key === 'ArrowLeft') { goTo(cur - 1); e.preventDefault(); } });
-  track.addEventListener('focusin', e => { const c = e.target.closest('.ha-card'); if (c && +c.dataset.i !== cur) goTo(+c.dataset.i); });
+  track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { step(1); e.preventDefault(); } else if (e.key === 'ArrowLeft') { step(-1); e.preventDefault(); } });
+  track.addEventListener('focusin', e => { const c = e.target.closest('.ha-card'); if (c && !c.classList.contains('ha-clone') && all.indexOf(c) !== pos % n) goTo(all.indexOf(c)); });
   paint(0);
 }
+
 function home() {
   const f = tpl('tplHome', { user: me(), nPlat: 4 + NEW.length, nEsc: TOTAL_ESC });
   // La portada entra con animación solo la primera vez que se abre en esta visita
