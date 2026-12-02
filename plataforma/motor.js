@@ -25,6 +25,8 @@ const IC = {
   play: '<path d="M8 5.5v13l10.5-6.5z"/>',
   medal: '<circle cx="12" cy="14.5" r="5.5"/><path d="M8.5 9.5L6 3.5h4l2 4 2-4h4l-2.5 6"/>',
   clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  ticket: '<path d="M4 7.5h16v3a1.5 1.5 0 000 3v3H4v-3a1.5 1.5 0 000-3z"/><path d="M14 7.5v9" stroke-dasharray="1.5 2"/>',
+  chev: '<path d="M7 10l5 5 5-5"/>',
 };
 const ic = (k, cls = '') => `<svg viewBox="0 0 24 24" class="ic ${cls}" aria-hidden="true">${IC[k]}</svg>`;
 // Resultado de cada prueba: el check de trazo de la marca (el brazo largo sale del círculo) o la cruz
@@ -79,7 +81,7 @@ const view = $('#view');
 let toastT;
 function toast(m) { const t = $('#toast'); t.textContent = m; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 3200); }
 function go(v, extra = {}) {
-  Object.assign(state, { view: v, results: null, hints: 0, answers: {}, graded: false, wsTab: 0 }, extra);
+  Object.assign(state, { view: v, results: null, hints: 0, answers: {}, graded: false, wsTab: 0, reqOpen: true }, extra);
   const h = v === 'clase' ? `clase=${state.i}` : v === 'quiz' ? `cuestionario=${state.i}` : v === 'ticket' ? `ticket=${state.tid}` : v === 'parte' ? `final=${state.part}` : v === 'final' ? 'final' : v === 'inicio' ? `tab=${state.tab}` : '';
   history.replaceState(null, '', h ? '#' + h : location.pathname);
   render(); window.scrollTo(0, 0);
@@ -189,11 +191,12 @@ function ticket() {
   const done = t.final ? pr()[K.F(state.part)] : pr()[K.T(t.id)];
   const res = state.results, nOk = res ? res.filter(r => r.ok).length : 0, all = res && nOk === res.length;
   const idx = t.final ? state.part : P.tickets.findIndex(x => x.id === t.id);
-  return `<div class="tk">
+  const open = state.reqOpen !== false;
+  return `<div class="tk${open ? ' req-open' : ''}">
   <header class="tk-bar">
     <span class="mark sm" data-mark="${P.mark}"></span>
     <div class="tk-ttl"><b>${esc(P.name)} · ${t.final ? 'Proyecto final' : 'Taller'}</b><span>${t.final ? `Parte ${state.part + 1} de ${P.final.parts.length}` : `Escenario ${idx + 1} de ${P.tickets.length}`} · ${esc(P.area)}</span></div>
-    <span class="tk-state"><i></i>Ticket #${esc(t.num)} · ${done ? 'Resuelto' : 'En curso'}</span>
+    <button type="button" class="tk-state" data-act="req" aria-expanded="${open}" aria-controls="tkReq">${ic('ticket')}Ticket #${esc(t.num)} · ${done ? 'Resuelto' : 'En curso'}${ic('chev', 'tk-chev')}</button>
     <div class="tk-act">
       <button type="button" class="btn line sm" data-go="${t.final ? 'final' : 'inicio'}">Volver</button>
       <button type="button" class="btn line sm" data-act="hint" ${state.hints >= (t.hints || []).length ? 'disabled' : ''}>${ic('bulb')}Pedir pista</button>
@@ -201,7 +204,8 @@ function ticket() {
       <button type="button" class="btn line sm" data-act="reset">Reiniciar</button>
     </div>
   </header>
-  <aside class="tk-req card">
+  <aside class="tk-req card" id="tkReq"${open ? '' : ' hidden'} aria-label="Pedido del ticket">
+    <button type="button" class="tk-x" data-act="req" aria-label="Cerrar el pedido">${ic('x')}</button>
     <p class="eyebrow">${esc(P.final.company || 'Distribuidora Andina')} · Mesa de ayuda</p>
     <div class="row sb"><span class="mono">#${esc(t.num)}</span><span class="pill sky">${esc(t.prio)}</span></div>
     <h1 class="h2">${esc(t.title)}</h1>
@@ -357,6 +361,7 @@ document.addEventListener('click', e => {
     case 'ans': state.answers[+d.n] = +d.o; return render();
     case 'grade': { state.graded = true; const qs = P.lessons[state.i].quiz; if (qs.every((_, n) => state.answers[n] === 0)) { mark(K.Q(state.i)); toast('¡Cuestionario aprobado!'); } return render(); }
     case 'retry': state.answers = {}; state.graded = false; return render();
+    case 'req': state.reqOpen = !(state.reqOpen !== false); render(); $(state.reqOpen ? '.tk-x' : '.tk-state')?.focus(); return;
     case 'hint': state.hints = Math.min((t.hints || []).length, state.hints + 1); return render();
     case 'solve': if (!confirm('Vas a reemplazar tu trabajo por la solución. El escenario no cuenta como resuelto hasta que lo entregues. ¿Seguís?')) return; Object.assign(ws(), clone(t.solve)); save(); state.results = null; return render();
     case 'reset': if (!confirm('¿Volver el área de trabajo al estado inicial?')) return; data().flows[wkey()] = initWs(t.ws); save(); state.results = null; return render();
@@ -392,7 +397,8 @@ document.addEventListener('input', e => {
 document.addEventListener('change', e => { if (e.target.matches('select[data-f],select[data-c],select[data-cfg]')) persist(); });
 // Tab dentro del editor inserta dos espacios; Esc y después Tab sale del editor (no queda atrapado el foco)
 document.addEventListener('keydown', e => {
-  if (!e.target.matches('textarea[data-code]')) return;
+  if (e.key === 'Escape' && $('.tk.req-open') && !e.target.matches?.('textarea[data-code]')) { state.reqOpen = false; render(); $('.tk-state')?.focus(); return; }
+  if (!e.target.matches?.('textarea[data-code]')) return;
   if (e.key === 'Escape') { e.target.dataset.free = '1'; toast('Editor liberado: Tab pasa al siguiente control.'); return; }
   if (e.key !== 'Tab' || e.target.dataset.free) return;
   e.preventDefault(); const t = e.target, a = t.selectionStart; t.setRangeText('  ', a, t.selectionEnd, 'end'); t.dispatchEvent(new Event('input', { bubbles: true }));

@@ -37,7 +37,7 @@ const TOKEN = /\{\{\s*([A-Z0-9_]+)\s*\}\}/g;
 let tplCache = null;
 async function drawCert(box, vals) {
   try {
-    tplCache = tplCache || fetch('plantilla.svg?v=1').then(r => { if (!r.ok) throw new Error(r.status); return r.text(); });
+    tplCache = tplCache || fetch('plantilla.svg?v=2').then(r => { if (!r.ok) throw new Error(r.status); return r.text(); });
     const doc = new DOMParser().parseFromString(await tplCache, 'image/svg+xml'), src = doc.documentElement;
     if (src.nodeName !== 'svg') throw new Error('plantilla inválida');
     src.querySelectorAll('script,foreignObject').forEach(n => n.remove());
