@@ -175,7 +175,8 @@ function renderNav() {
 /* ---------------- Landing: qué es flowDev y carrusel infinito de plataformas ---------------- */
 // Áreas (diseño 1c): carrusel con el scroll del navegador y snap; la tarjeta activa es la que queda a la izquierda.
 // Las flechas mueven de a una, el contador y la barra siguen a la activa, y la flecha de cada tarjeta la activa
-// (en la activa, lleva a su primera plataforma). Con teclado: flechas izquierda/derecha y Tab dentro de las tarjetas.
+// (en la activa, lleva a su primera plataforma). Las flechas dan la vuelta: de la última pasa a la primera y al revés.
+// Con teclado: flechas izquierda/derecha y Tab dentro de las tarjetas.
 function initAreas() {
   const sec = $('#areas'); if (!sec || !$('.ha-track', sec)) return;
   const track = $('.ha-track', sec), cards = [...track.children], n = cards.length, pad = x => String(x).padStart(2, '0');
@@ -190,11 +191,11 @@ function initAreas() {
       $('.ha-go', c).setAttribute('aria-label', k === i ? `Empezar por ${$('.ha-plats a span:last-child', c).textContent}` : `Ver el área ${name(c)}`);
     });
     count.textContent = pad(i + 1); bar.style.transform = `translateX(${i * 100}%)`;
-    prev.disabled = i === 0; next.disabled = i === n - 1;
     status.textContent = `Área ${i + 1} de ${n}: ${name(cards[i])}`;
   };
   const left = i => cards[i].offsetLeft - cards[0].offsetLeft;
-  const goTo = i => { i = Math.max(0, Math.min(n - 1, i)); track.scrollTo({ left: left(i), behavior: smooth() }); paint(i); };
+  const goTo = i => { i = (i + n) % n; // da la vuelta: después de la última viene la primera
+    track.scrollTo({ left: left(i), behavior: smooth() }); paint(i); };
   const nearest = () => { const x = track.scrollLeft; let b = 0; for (let k = 1; k < n; k++) if (Math.abs(left(k) - x) < Math.abs(left(b) - x)) b = k; return b; };
   track.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => paint(nearest())); }, { passive: true });
   sec.addEventListener('click', e => {
