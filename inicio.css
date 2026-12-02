@@ -170,8 +170,11 @@
 
 /* Pantalla de cada área */
 .ar-head{display:flex;flex-direction:column;gap:12px;align-items:flex-start;padding:clamp(24px,4vw,48px)}
-/* Trama de puntos a la derecha del nombre del área (solo en pantallas anchas, para no tapar el texto) */
-@media (min-width:860px){.ar-head{background:var(--paper) url(assets/graficos/trama-puntos.svg) right -40px center/auto 78% no-repeat;padding-right:clamp(380px,38%,520px)}}
+/* Trama de puntos sobre todo el bloque, llena en la esquina de arriba a la derecha y desvaneciéndose en diagonal */
+.ar-head{position:relative;overflow:hidden;isolation:isolate}
+.ar-head::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:url(assets/graficos/trama-puntos.svg) right top/448px 280px repeat;
+  -webkit-mask-image:linear-gradient(to bottom left,#000 0%,#000 16%,transparent 56%);mask-image:linear-gradient(to bottom left,#000 0%,#000 16%,transparent 56%)}
+@media (max-width:700px){.ar-head::before{-webkit-mask-image:linear-gradient(to bottom left,#000 0%,transparent 42%);mask-image:linear-gradient(to bottom left,#000 0%,transparent 42%)}}
 .ar-back{color:var(--muted);text-decoration:none;font-size:14px}
 .ar-back:hover{color:var(--ink)}
 .ar-t{font-size:clamp(36px,5vw,64px);line-height:1.02}
