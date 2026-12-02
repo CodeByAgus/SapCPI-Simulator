@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- flowDev · certificado de ejemplo para el inicio (datos inventados) -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1123 794" width="1123" height="794" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linecap:round;stroke-linejoin:round;">
+
+        <rect x="0" y="0" width="1123" height="794" style="fill:white;"/>
+        <clipPath id="_clip40">
+            <rect x="0" y="0" width="1123" height="794"/>
+        </clipPath>
+        <g clip-path="url(#_clip40)">
+            <g id="s32-hoja-certificado">
+                <g id="s32-marco">
+                    <rect x="28" y="28" width="1067" height="738" style="fill:none;stroke:rgb(17,17,16);stroke-width:1.2px;stroke-linecap:butt;stroke-linejoin:miter;"/>
+                    <rect x="36" y="36" width="1051" height="722" style="fill:none;stroke:rgb(226,226,221);stroke-width:0.8px;stroke-linecap:butt;stroke-linejoin:miter;"/>
+                </g>
+                <g id="s32-logo">
+                    <circle cx="92" cy="92" r="20" style="fill:rgb(220,238,251);"/>
+                    <g transform="matrix(0.882353,0,0,0.882353,81.4,81.4)">
+                        <path d="M5,12L18,12M13,6L19,12L13,18" style="fill:none;fill-rule:nonzero;stroke:rgb(17,17,16);stroke-width:2.49px;"/>
+                    </g>
+                    <g transform="matrix(1,0,0,1,122,101)">
+                        <text x="0px" y="0px" style="font-family:'Arial', 'Helvetica Neue', Helvetica, sans-serif;font-size:24px;letter-spacing:-0.23px;fill:rgb(17,17,16);">flow</text>
+                        <text x="41.988px" y="0px" style="font-family:'Arial', 'Helvetica Neue', Helvetica, sans-serif;font-size:24px;letter-spacing:-0.23px;fill:rgb(127,164,192);">Dev</text>
+                    </g>
+                </g>
+                <g id="s32-area">
+                    <g transform="matrix(1,0,0,1,812,88)">
+                        <text x="0px" y="0px" style="font-family:'Consolas', 'JetBrains Mono', monospace;font-size:10.5px;letter-spacing:0.17px;fill:rgb(108,108,102);">ÁREA</text>
+                    </g>
+                    <g transform="matrix(1,0,0,1,812,108)">
+                        <text x="0px" y="0px" style="font-family:'Arial', 'Helvetica Neue', Helvetica, sans-serif;font-size:14px;fill:rgb(17,17,16);">Finanzas y operaciones</text>
+                    </g>
+                </g>
+                <g id="s32-titulo">
+                    <g transform="matrix(1,0,0,1,561.32,200)">
+                        <text x="0" text-anchor="middle" y="0px" style="font-family:'Consolas', 'JetBrains Mono', monospace;font-size:12px;letter-spacing:0.36px;fill:rgb(108,108,102);">CERTIFICADO DE PROYECTO FINAL</text>
+                    </g>
+                    <g transform="matrix(1,0,0,1,561.5,262)">
+                        <text x="0" text-anchor="middle" y="0px" style="font-family:'Arial', 'Helvetica Neue', Helvetica, sans-serif;font-size:16px;fill:rgb(108,108,102);">Otorgado a</text>
+                    </g>
+                    <g transform="matrix(1,0,0,1,561.892,330)">
+                        <text x="0" text-anchor="middle" y="0px" style="font-family:'Arial', 'Helvetica Neue', Helvetica, sans-serif;font-size:56px;letter-spacing:-0.78px;fill:rgb(17,17,16);">Lucía Fernández</text>
+                    </g>
+                    <path d="M361.5,360L761.5,360" style="fill:none;fill-rule:nonzero;stroke:rgb(17,17,16);stroke-width:0.8px;stroke-linecap:butt;stroke-linejoin:miter;"/>
+                    <g transform="matrix(1,0,0,1,561.5,402)">
+                        <text x="0" text-anchor="middle" y="0px" style="font-family:'Arial', 'Helvetica Neue', Helvetica, sans-serif;font-size:16px;fill:rgb(108,108,102);">por completar y aprobar el proyecto final</text>
+                    </g>
+                    <g transform="matrix(1,0,0,1,561.536,440)">
+                        <text x="0" text-anchor="middle" y="0px" style="font-family:'Arial', 'Helvetica Neue', Helvetica, sans-serif;font-weight:600;font-size:24px;letter-spacing:-0.07px;fill:rgb(17,17,16);">Proyecto final de SAP S/4HANA: proceso de compras completo (Procure to Pay)</text>
+                    </g>
+                    <g transform="matrix(1,0,0,1,561.5,472)">
+                        <text x="0" text-anchor="middle" y="0px" style="font-family:'Arial', 'Helvetica Neue', Helvetica, sans-serif;font-size:16px;fill:rgb(61,61,57);">en el simulador de SAP S/4HANA de flowDev</text>
+                    </g>
+                </g>
+                <path d="M72,540L1051,540" style="fill:none;fill-rule:nonzero;stroke:rgb(226,226,221);stroke-width:0.8px;stroke-linecap:butt;stroke-linejoin:miter;"/>
+                <g id="s32-partes">
+                    <g transform="matrix(1,0,0,1,72,578)">
+                        <text x="0px" y="0px" style="font-family:'Consolas', 'JetBrains Mono', monospace;font-size:10.5px;letter-spacing:0.17px;fill:rgb(108,108,102);">PARTES APROBADAS</text>
+                    </g>
+                    <g transform="matrix(1,0,0,1,72,610)">
+                        <text x="0px" y="0px" style="font-family:'Consolas', 'JetBrains Mono', monospace;font-size:12px;fill:rgb(108,108,102);">1</text>
+                    </g>
+                    <g transform="matrix(1,0,0,1,94,610)">
+                        <text x="0px" y="0px" style="font-family:'Arial', 'Helvetica Neue', Helvetica, sans-serif;font-size:15px;fill:rgb(17,17,16);">Pedido de compra</text>
+                    </g>
+                    <g transform="matrix(1,0,0,1,72,640)">
+                        <text x="0px" y="0px" style="font-family:'Consolas', 'JetBrains Mono', monospace;font-size:12px;fill:rgb(108,108,102);">2</text>
+                    </g>
+                    <g transform="matrix(1,0,0,1,94,640)">
+                        <text x="0px" y="0px" style="font-family:'Arial', 'Helvetica Neue', Helvetica, sans-serif;font-size:15px;fill:rgb(17,17,16);">Entrada de mercancías</text>
+                    </g>
+                    <g transform="matrix(1,0,0,1,72,670)">
+                        <text x="0px" y="0px" style="font-family:'Consolas', 'JetBrains Mono', monospace;font-size:12px;fill:rgb(108,108,102);">3</text>
+                    </g>
+                    <g transform="matrix(1,0,0,1,94,670)">
+                        <text x="0px" y="0px" style="font-family:'Arial', 'Helvetica Neue', Helvetica, sans-serif;font-size:15px;fill:rgb(17,17,16);">Factura del proveedor</text>
+                    </g>
+                </g>
+                <path d="M688,562L688,690" style="fill:none;fill-rule:nonzero;stroke:rgb(226,226,221);stroke-width:0.8px;stroke-linecap:butt;stroke-linejoin:miter;"/>
+                <g id="s32-emision">
+                    <g transform="matrix(1,0,0,1,712,578)">
+                        <text x="0px" y="0px" style="font-family:'Consolas', 'JetBrains Mono', monospace;font-size:10.5px;letter-spacing:0.17px;fill:rgb(108,108,102);">FECHA DE EMISIÓN</text>
+                    </g>
+                    <g transform="matrix(1,0,0,1,712,604)">
+                        <text x="0px" y="0px" style="font-family:'Arial', 'Helvetica Neue', Helvetica, sans-serif;font-size:15px;fill:rgb(17,17,16);">28 de noviembre de 2026</text>
+                    </g>
+                </g>
+                <g id="s32-verificacion">
+                    <g transform="matrix(1,0,0,1,712,640)">
+                        <text x="0px" y="0px" style="font-family:'Consolas', 'JetBrains Mono', monospace;font-size:10.5px;letter-spacing:0.17px;fill:rgb(108,108,102);">CÓDIGO DE VERIFICACIÓN</text>
+                    </g>
+                    <g transform="matrix(1,0,0,1,712,668)">
+                        <text x="0px" y="0px" style="font-family:'Consolas', 'JetBrains Mono', monospace;font-size:20px;letter-spacing:0.1px;fill:rgb(17,17,16);">AB12-CD34</text>
+                    </g>
+                    <g transform="matrix(1,0,0,1,712,690)">
+                        <text x="0px" y="0px" style="font-family:'Consolas', 'JetBrains Mono', monospace;font-size:10px;fill:rgb(61,61,57);">flowdev-simulators.vercel.app/certificado/?c=AB12-CD34</text>
+                    </g>
+                </g>
+                <g id="s32-aclaracion">
+                    <g transform="matrix(1,0,0,1,561.5,738)">
+                        <text x="0" text-anchor="middle" y="0px" style="font-family:'Arial', 'Helvetica Neue', Helvetica, sans-serif;font-size:11px;fill:rgb(108,108,102);">Acredita el proyecto final hecho en el simulador flowDev. No es una certificación oficial de SAP ni de otro fabricante.</text>
+                    </g>
+                </g>
+            </g>
+            <g id="s32-ondas">
+                <g transform="matrix(-0.073172,-0.834636,0.834636,-0.073172,613.16232,610.436109)">
+                    <path d="M40,735C5.2,584.3 40,461 248.5,426.8C443.1,392.5 470.9,337.7 477.9,214.4C488.3,91.1 582.1,50 735,50" style="fill:none;fill-rule:nonzero;stroke:rgb(127,164,192);stroke-opacity:0.45;stroke-width:1.4px;stroke-linecap:butt;stroke-linejoin:miter;"/>
+                </g>
+                <g transform="matrix(-0.073172,-0.834636,0.834636,-0.073172,613.16232,610.436109)">
+                    <path d="M116.7,735C85.7,602.1 116.7,493.3 302.2,463.1C475.3,432.9 500,384.6 506.2,275.8C515.5,167.1 599,130.8 735,130.8" style="fill:none;fill-rule:nonzero;stroke:rgb(127,164,192);stroke-opacity:0.45;stroke-width:1.4px;stroke-linecap:butt;stroke-linejoin:miter;"/>
+                </g>
+                <g transform="matrix(-0.073172,-0.834636,0.834636,-0.073172,613.16232,610.436109)">
+                    <path d="M193.3,735C166.2,619.9 193.3,525.7 355.8,499.5C507.5,473.3 529.2,431.5 534.6,337.3C542.7,243.1 615.8,211.7 735,211.7" style="fill:none;fill-rule:nonzero;stroke:rgb(127,164,192);stroke-opacity:0.45;stroke-width:1.4px;stroke-linecap:butt;stroke-linejoin:miter;"/>
+                </g>
+                <g transform="matrix(-0.073172,-0.834636,0.834636,-0.073172,613.16232,610.436109)">
+                    <path d="M270,735C246.8,637.7 270,558 409.5,535.9C539.7,513.8 558.3,478.4 563,398.7C569.9,319.1 632.7,292.5 735,292.5" style="fill:none;fill-rule:nonzero;stroke:rgb(127,164,192);stroke-opacity:0.45;stroke-width:1.4px;stroke-linecap:butt;stroke-linejoin:miter;"/>
+                </g>
+                <g transform="matrix(-0.073172,-0.834636,0.834636,-0.073172,613.16232,610.436109)">
+                    <path d="M346.7,735C327.2,655.4 346.7,590.3 463.2,572.2C571.9,554.2 587.4,525.2 591.3,460.1C597.1,395 649.6,373.3 735,373.3" style="fill:none;fill-rule:nonzero;stroke:rgb(127,164,192);stroke-opacity:0.45;stroke-width:1.4px;stroke-linecap:butt;stroke-linejoin:miter;"/>
+                </g>
+                <g transform="matrix(-0.073172,-0.834636,0.834636,-0.073172,613.16232,610.436109)">
+                    <path d="M423.3,735C407.8,673.2 423.3,622.7 516.8,608.6C604.1,594.6 616.6,572.1 619.7,521.6C624.4,471 666.4,454.2 735,454.2" style="fill:none;fill-rule:nonzero;stroke:rgb(127,164,192);stroke-opacity:0.45;stroke-width:1.4px;stroke-linecap:butt;stroke-linejoin:miter;"/>
+                </g>
+                <g transform="matrix(-0.073172,-0.834636,0.834636,-0.073172,613.16232,610.436109)">
+                    <path d="M500,735C488.2,691 500,655 570.5,645C636.3,635 645.7,619 648,583C651.6,547 683.3,535 735,535" style="fill:none;fill-rule:nonzero;stroke:rgb(127,164,192);stroke-opacity:0.45;stroke-width:1.4px;stroke-linecap:butt;stroke-linejoin:miter;"/>
+                </g>
+            </g>
+        </g>
+    
+</svg>

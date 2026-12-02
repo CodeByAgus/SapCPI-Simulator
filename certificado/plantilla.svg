@@ -18,86 +18,86 @@
                         <path d="M5,12L18,12M13,6L19,12L13,18" style="fill:none;fill-rule:nonzero;stroke:rgb(17,17,16);stroke-width:2.49px;"/>
                     </g>
                     <g transform="matrix(1,0,0,1,122,101)">
-                        <text x="0px" y="0px" style="font-family:'Inter Tight', 'Arial', sans-serif;font-size:24px;letter-spacing:-0.23px;fill:rgb(17,17,16);">flow</text>
-                        <text x="41.988px" y="0px" style="font-family:'Inter Tight', 'Arial', sans-serif;font-size:24px;letter-spacing:-0.23px;fill:rgb(127,164,192);">Dev</text>
+                        <text x="0px" y="0px" style="font-family:'Arial', 'Helvetica Neue', Helvetica, sans-serif;font-size:24px;letter-spacing:-0.23px;fill:rgb(17,17,16);">flow</text>
+                        <text x="41.988px" y="0px" style="font-family:'Arial', 'Helvetica Neue', Helvetica, sans-serif;font-size:24px;letter-spacing:-0.23px;fill:rgb(127,164,192);">Dev</text>
                     </g>
                 </g>
                 <g id="s32-area">
                     <g transform="matrix(1,0,0,1,812,88)">
-                        <text x="0px" y="0px" style="font-family:'JetBrains Mono', 'Consolas', monospace;font-size:10.5px;letter-spacing:0.17px;fill:rgb(108,108,102);">ÁREA</text>
+                        <text x="0px" y="0px" style="font-family:'Consolas', 'JetBrains Mono', monospace;font-size:10.5px;letter-spacing:0.17px;fill:rgb(108,108,102);">ÁREA</text>
                     </g>
                     <g transform="matrix(1,0,0,1,812,108)">
-                        <text x="0px" y="0px" style="font-family:'Inter Tight', 'Arial', sans-serif;font-size:14px;fill:rgb(17,17,16);">{{AREA}}</text>
+                        <text x="0px" y="0px" style="font-family:'Arial', 'Helvetica Neue', Helvetica, sans-serif;font-size:14px;fill:rgb(17,17,16);">{{AREA}}</text>
                     </g>
                 </g>
                 <g id="s32-titulo">
                     <g transform="matrix(1,0,0,1,561.32,200)">
-                        <text x="0" text-anchor="middle" y="0px" style="font-family:'JetBrains Mono', 'Consolas', monospace;font-size:12px;letter-spacing:0.36px;fill:rgb(108,108,102);">CERTIFICADO DE PROYECTO FINAL</text>
+                        <text x="0" text-anchor="middle" y="0px" style="font-family:'Consolas', 'JetBrains Mono', monospace;font-size:12px;letter-spacing:0.36px;fill:rgb(108,108,102);">CERTIFICADO DE PROYECTO FINAL</text>
                     </g>
                     <g transform="matrix(1,0,0,1,561.5,262)">
-                        <text x="0" text-anchor="middle" y="0px" style="font-family:'Inter Tight', 'Arial', sans-serif;font-size:16px;fill:rgb(108,108,102);">Otorgado a</text>
+                        <text x="0" text-anchor="middle" y="0px" style="font-family:'Arial', 'Helvetica Neue', Helvetica, sans-serif;font-size:16px;fill:rgb(108,108,102);">Otorgado a</text>
                     </g>
                     <g transform="matrix(1,0,0,1,561.892,330)">
-                        <text x="0" text-anchor="middle" y="0px" style="font-family:'Inter Tight', 'Arial', sans-serif;font-size:56px;letter-spacing:-0.78px;fill:rgb(17,17,16);">{{NOMBRE}}</text>
+                        <text x="0" text-anchor="middle" y="0px" style="font-family:'Arial', 'Helvetica Neue', Helvetica, sans-serif;font-size:56px;letter-spacing:-0.78px;fill:rgb(17,17,16);">{{NOMBRE}}</text>
                     </g>
                     <path d="M361.5,360L761.5,360" style="fill:none;fill-rule:nonzero;stroke:rgb(17,17,16);stroke-width:0.8px;stroke-linecap:butt;stroke-linejoin:miter;"/>
                     <g transform="matrix(1,0,0,1,561.5,402)">
-                        <text x="0" text-anchor="middle" y="0px" style="font-family:'Inter Tight', 'Arial', sans-serif;font-size:16px;fill:rgb(108,108,102);">por completar y aprobar el proyecto final</text>
+                        <text x="0" text-anchor="middle" y="0px" style="font-family:'Arial', 'Helvetica Neue', Helvetica, sans-serif;font-size:16px;fill:rgb(108,108,102);">por completar y aprobar el proyecto final</text>
                     </g>
                     <g transform="matrix(1,0,0,1,561.536,440)">
-                        <text x="0" text-anchor="middle" y="0px" style="font-family:'Inter Tight', 'Arial', sans-serif;font-weight:600;font-size:24px;letter-spacing:-0.07px;fill:rgb(17,17,16);">{{TITULO}}</text>
+                        <text x="0" text-anchor="middle" y="0px" style="font-family:'Arial', 'Helvetica Neue', Helvetica, sans-serif;font-weight:600;font-size:24px;letter-spacing:-0.07px;fill:rgb(17,17,16);">{{TITULO}}</text>
                     </g>
                     <g transform="matrix(1,0,0,1,561.5,472)">
-                        <text x="0" text-anchor="middle" y="0px" style="font-family:'Inter Tight', 'Arial', sans-serif;font-size:16px;fill:rgb(61,61,57);">en el simulador de {{PLATAFORMA}} de flowDev</text>
+                        <text x="0" text-anchor="middle" y="0px" style="font-family:'Arial', 'Helvetica Neue', Helvetica, sans-serif;font-size:16px;fill:rgb(61,61,57);">en el simulador de {{PLATAFORMA}} de flowDev</text>
                     </g>
                 </g>
                 <path d="M72,540L1051,540" style="fill:none;fill-rule:nonzero;stroke:rgb(226,226,221);stroke-width:0.8px;stroke-linecap:butt;stroke-linejoin:miter;"/>
                 <g id="s32-partes">
                     <g transform="matrix(1,0,0,1,72,578)">
-                        <text x="0px" y="0px" style="font-family:'JetBrains Mono', 'Consolas', monospace;font-size:10.5px;letter-spacing:0.17px;fill:rgb(108,108,102);">PARTES APROBADAS</text>
+                        <text x="0px" y="0px" style="font-family:'Consolas', 'JetBrains Mono', monospace;font-size:10.5px;letter-spacing:0.17px;fill:rgb(108,108,102);">PARTES APROBADAS</text>
                     </g>
                     <g transform="matrix(1,0,0,1,72,610)">
-                        <text x="0px" y="0px" style="font-family:'JetBrains Mono', 'Consolas', monospace;font-size:12px;fill:rgb(108,108,102);">1</text>
+                        <text x="0px" y="0px" style="font-family:'Consolas', 'JetBrains Mono', monospace;font-size:12px;fill:rgb(108,108,102);">1</text>
                     </g>
                     <g transform="matrix(1,0,0,1,94,610)">
-                        <text x="0px" y="0px" style="font-family:'Inter Tight', 'Arial', sans-serif;font-size:15px;fill:rgb(17,17,16);">{{PARTE1}}</text>
+                        <text x="0px" y="0px" style="font-family:'Arial', 'Helvetica Neue', Helvetica, sans-serif;font-size:15px;fill:rgb(17,17,16);">{{PARTE1}}</text>
                     </g>
                     <g transform="matrix(1,0,0,1,72,640)">
-                        <text x="0px" y="0px" style="font-family:'JetBrains Mono', 'Consolas', monospace;font-size:12px;fill:rgb(108,108,102);">2</text>
+                        <text x="0px" y="0px" style="font-family:'Consolas', 'JetBrains Mono', monospace;font-size:12px;fill:rgb(108,108,102);">2</text>
                     </g>
                     <g transform="matrix(1,0,0,1,94,640)">
-                        <text x="0px" y="0px" style="font-family:'Inter Tight', 'Arial', sans-serif;font-size:15px;fill:rgb(17,17,16);">{{PARTE2}}</text>
+                        <text x="0px" y="0px" style="font-family:'Arial', 'Helvetica Neue', Helvetica, sans-serif;font-size:15px;fill:rgb(17,17,16);">{{PARTE2}}</text>
                     </g>
                     <g transform="matrix(1,0,0,1,72,670)">
-                        <text x="0px" y="0px" style="font-family:'JetBrains Mono', 'Consolas', monospace;font-size:12px;fill:rgb(108,108,102);">3</text>
+                        <text x="0px" y="0px" style="font-family:'Consolas', 'JetBrains Mono', monospace;font-size:12px;fill:rgb(108,108,102);">3</text>
                     </g>
                     <g transform="matrix(1,0,0,1,94,670)">
-                        <text x="0px" y="0px" style="font-family:'Inter Tight', 'Arial', sans-serif;font-size:15px;fill:rgb(17,17,16);">{{PARTE3}}</text>
+                        <text x="0px" y="0px" style="font-family:'Arial', 'Helvetica Neue', Helvetica, sans-serif;font-size:15px;fill:rgb(17,17,16);">{{PARTE3}}</text>
                     </g>
                 </g>
                 <path d="M688,562L688,690" style="fill:none;fill-rule:nonzero;stroke:rgb(226,226,221);stroke-width:0.8px;stroke-linecap:butt;stroke-linejoin:miter;"/>
                 <g id="s32-emision">
                     <g transform="matrix(1,0,0,1,712,578)">
-                        <text x="0px" y="0px" style="font-family:'JetBrains Mono', 'Consolas', monospace;font-size:10.5px;letter-spacing:0.17px;fill:rgb(108,108,102);">FECHA DE EMISIÓN</text>
+                        <text x="0px" y="0px" style="font-family:'Consolas', 'JetBrains Mono', monospace;font-size:10.5px;letter-spacing:0.17px;fill:rgb(108,108,102);">FECHA DE EMISIÓN</text>
                     </g>
                     <g transform="matrix(1,0,0,1,712,604)">
-                        <text x="0px" y="0px" style="font-family:'Inter Tight', 'Arial', sans-serif;font-size:15px;fill:rgb(17,17,16);">{{FECHA}}</text>
+                        <text x="0px" y="0px" style="font-family:'Arial', 'Helvetica Neue', Helvetica, sans-serif;font-size:15px;fill:rgb(17,17,16);">{{FECHA}}</text>
                     </g>
                 </g>
                 <g id="s32-verificacion">
                     <g transform="matrix(1,0,0,1,712,640)">
-                        <text x="0px" y="0px" style="font-family:'JetBrains Mono', 'Consolas', monospace;font-size:10.5px;letter-spacing:0.17px;fill:rgb(108,108,102);">CÓDIGO DE VERIFICACIÓN</text>
+                        <text x="0px" y="0px" style="font-family:'Consolas', 'JetBrains Mono', monospace;font-size:10.5px;letter-spacing:0.17px;fill:rgb(108,108,102);">CÓDIGO DE VERIFICACIÓN</text>
                     </g>
                     <g transform="matrix(1,0,0,1,712,668)">
-                        <text x="0px" y="0px" style="font-family:'JetBrains Mono', 'Consolas', monospace;font-size:20px;letter-spacing:0.1px;fill:rgb(17,17,16);">{{CODIGO}}</text>
+                        <text x="0px" y="0px" style="font-family:'Consolas', 'JetBrains Mono', monospace;font-size:20px;letter-spacing:0.1px;fill:rgb(17,17,16);">{{CODIGO}}</text>
                     </g>
                     <g transform="matrix(1,0,0,1,712,690)">
-                        <text x="0px" y="0px" style="font-family:'JetBrains Mono', 'Consolas', monospace;font-size:10px;fill:rgb(61,61,57);">{{URL}}</text>
+                        <text x="0px" y="0px" style="font-family:'Consolas', 'JetBrains Mono', monospace;font-size:10px;fill:rgb(61,61,57);">{{URL}}</text>
                     </g>
                 </g>
                 <g id="s32-aclaracion">
                     <g transform="matrix(1,0,0,1,561.5,738)">
-                        <text x="0" text-anchor="middle" y="0px" style="font-family:'Inter Tight', 'Arial', sans-serif;font-size:11px;fill:rgb(108,108,102);">Acredita el proyecto final hecho en el simulador flowDev. No es una certificación oficial de {{FABRICANTE}} ni de otro fabricante.</text>
+                        <text x="0" text-anchor="middle" y="0px" style="font-family:'Arial', 'Helvetica Neue', Helvetica, sans-serif;font-size:11px;fill:rgb(108,108,102);">Acredita el proyecto final hecho en el simulador flowDev. No es una certificación oficial de {{FABRICANTE}} ni de otro fabricante.</text>
                     </g>
                 </g>
             </g>
