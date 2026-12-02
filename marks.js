@@ -5,7 +5,8 @@
   const g = (bg, fg, body, border = '') => `<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="1" y="1" width="46" height="46" rx="13" fill="${bg}"${border ? ` stroke="${border}" stroke-width="2"` : ''}/><g fill="none" stroke="${fg}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${body}</g></svg>`;
   const MARKS = {
     // Conexiones: dos sistemas que intercambian pedidos y respuestas
-    api: ['Conexiones y APIs', g('#DCEEFB', '#111110', '<circle cx="12.5" cy="24" r="4.5"/><circle cx="35.5" cy="24" r="4.5"/><path d="M18 19.5h12M27 16.5l3 3-3 3M30 28.5H18M21 31.5l-3-3 3-3"/>', '#111110')],
+    // Conexiones y APIs: dos sistemas que se mandan un pedido y una respuesta (el mismo dibujo que assets/logos/conexiones.svg)
+    api: ['Conexiones y APIs', '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="1" y="1" width="46" height="46" rx="13" fill="#FFFFFF" stroke="#E2E2DD" stroke-width="2"/><g transform="translate(6.72 6.72) scale(.72)"><rect x="3" y="12" width="13" height="24" rx="4" fill="#111110"/><rect x="32" y="12" width="13" height="24" rx="4" fill="#7FA4C0"/><g fill="none" stroke="#111110" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 19h8.5M25 15.5l3.5 3.5-3.5 3.5"/><path d="M28 29h-8.5M23 25.5L19.5 29l3.5 3.5"/></g></g></svg>'],
     // SAP CPI: un iFlow en notación BPMN (inicio, paso y fin)
     sap: ['SAP CPI', g('#0070F2', '#FFFFFF', '<circle cx="10.5" cy="24" r="4"/><rect x="18" y="18" width="12" height="12" rx="3"/><circle cx="37.5" cy="24" r="4" stroke-width="3.6"/><path d="M14.5 24H18M30 24h3.5"/>')],
     // Power Automate: un cloud flow, trigger y acciones en columna
