@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <!-- flowDev · Conexiones y APIs: dos sistemas que se mandan un pedido y una respuesta (ícono propio, no es una marca) -->
+  <rect x="3" y="12" width="13" height="24" rx="4" fill="#111110"/>
+  <rect x="32" y="12" width="13" height="24" rx="4" fill="#7FA4C0"/>
+  <g fill="none" stroke="#111110" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20 19h8.5M25 15.5l3.5 3.5-3.5 3.5"/>
+    <path d="M28 29h-8.5M23 25.5L19.5 29l3.5 3.5"/>
+  </g>
+</svg>
